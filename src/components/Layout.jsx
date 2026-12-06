@@ -28,7 +28,7 @@ export default function Layout() {
     <>
       <header className="border-b border-slate-200 bg-white">
         <div className="page-width flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
-          <Link className="text-xl font-extrabold tracking-tight text-emerald-900 sm:text-2xl" to="/">QuickSell</Link>
+          <Link className="text-xl font-extrabold tracking-tight text-emerald-900 sm:text-2xl" to="/">QuickSell dfsdf</Link>
           <nav aria-label="Marketplace" className="flex flex-wrap items-center gap-1 text-sm font-semibold">
             <NavLink to="/ads" className={linkClass}>Browse</NavLink>
             <NavLink to="/post-ad" className={linkClass}>Post ad</NavLink>
