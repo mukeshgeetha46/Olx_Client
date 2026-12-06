@@ -1,0 +1,91 @@
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { Link, useLocation } from 'react-router-dom';
+import { apiErrorMessage } from '../api/http.js';
+import { marketplace } from '../api/marketplace.js';
+import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
+import { useToast } from '../hooks/useToast.js';
+
+function FavoriteButton({ id }) {
+  const showToast = useToast();
+  const saved = useMarketplaceQuery(marketplace.favorite, id);
+  const [selection, setSelection] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const favorite = selection ?? saved.data?.favorite ?? false;
+
+  async function toggle() {
+    setSaving(true);
+    try {
+      const updated = favorite ? await marketplace.removeFavorite(id) : await marketplace.addFavorite(id);
+      setSelection(updated.favorite);
+    } catch (error) {
+      showToast({ kind: 'error', message: apiErrorMessage(error) });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <button
+      type="button" onClick={toggle} aria-pressed={favorite}
+      className="button-secondary aria-pressed:border-emerald-800 aria-pressed:bg-emerald-50"
+      disabled={saved.loading || Boolean(saved.error) || saving}
+    >
+      {saved.loading ? 'Loading favorite…' : (saving ? 'Saving…' : 'Favorite')}
+    </button>
+  );
+}
+
+function ReportForm({ id }) {
+  const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const showToast = useToast();
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({ defaultValues: { reason: '' } });
+
+  async function submit(fields) {
+    try {
+      await marketplace.report(id, fields);
+      setOpen(false);
+      setSent(true);
+      showToast({ kind: 'success', message: 'Report submitted.' });
+    } catch (error) {
+      showToast({ kind: 'error', message: apiErrorMessage(error) });
+    }
+  }
+
+  if (sent) return <p role="status" className="text-sm text-slate-600">Report submitted</p>;
+  if (!open) return <button type="button" className="text-link text-sm" onClick={() => setOpen(true)}>Report ad</button>;
+
+  return (
+    <form onSubmit={handleSubmit(submit)} className="w-full space-y-3 rounded-lg border border-slate-200 p-3" noValidate>
+      <label className="block text-sm font-semibold" htmlFor="report-reason">Reason for reporting</label>
+      <textarea
+        id="report-reason" rows={3} maxLength={500} className="field" aria-invalid={Boolean(errors.reason)}
+        aria-describedby={errors.reason ? 'report-reason-error' : undefined}
+        {...register('reason', { validate: (value) => Boolean(value.trim()) || 'Enter a reason for your report.' })}
+      />
+      {errors.reason && <p id="report-reason-error" className="text-sm text-red-700">{errors.reason.message}</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="submit" className="button-primary" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Submit report'}</button>
+        <button type="button" className="text-link text-sm" disabled={isSubmitting} onClick={() => { reset(); setOpen(false); }}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
+export default function AdActions({ ad, user }) {
+  const location = useLocation();
+
+  return (
+    <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-3">
+      {user ? (
+        <>
+          <FavoriteButton id={ad.id} />
+          {user.id !== ad.seller.id && <ReportForm id={ad.id} />}
+        </>
+      ) : (
+        <Link className="text-link text-sm" to="/login" state={{ from: location }}>Sign in to favorite or report this ad</Link>
+      )}
+    </div>
+  );
+}
