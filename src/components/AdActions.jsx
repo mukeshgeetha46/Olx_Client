@@ -31,7 +31,7 @@ function FavoriteButton({ id }) {
       className="button-secondary aria-pressed:border-emerald-800 aria-pressed:bg-emerald-50"
       disabled={saved.loading || Boolean(saved.error) || saving}
     >
-      {saved.loading ? 'Loading favorite…' : (saving ? 'Saving…' : 'Favorite')}
+      {saved.loading ? 'Loading favorite…..' : (saving ? 'Saving…' : 'Favorite')}
     </button>
   );
 }
