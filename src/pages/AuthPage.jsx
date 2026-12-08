@@ -24,7 +24,7 @@ export default function AuthPage({ registering = false }) {
   if (user) return <Navigate to={location.state?.from ?? '/profile'} replace />;
 
   return (
-    <section className="panel mx-auto max-w-md">
+    <section className="panel auth-panel mx-auto max-w-md">
       <h1 className="page-heading">{title}</h1>
       <form className="mt-6 space-y-5" onSubmit={handleSubmit(submit)} noValidate>
         {registering && (
