@@ -1,0 +1,122 @@
+.stitch-marketplace {
+  --primary: #0037b0;
+  --accent: #ea580c;
+  --ink: #191c1e;
+  --muted: #434655;
+  --line: #c4c5d7;
+  --canvas: #f4f6f9;
+  --panel: #fff;
+  --inset: #f0f2f5;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: 'Instrument Sans', 'Segoe UI', sans-serif;
+}
+
+.stitch-marketplace .page-width { max-width: 1280px; padding-inline: 24px; }
+.stitch-marketplace .site-main { flex: 1; padding-block: 32px; }
+.stitch-marketplace :focus-visible { outline-color: var(--primary); }
+.stitch-marketplace .site-header { position: sticky; top: 0; z-index: 30; border-color: var(--line); }
+.stitch-marketplace .header-layout { min-height: 64px; gap: 16px; }
+.stitch-marketplace .brand { color: var(--ink); gap: 8px; font: 600 20px/26px 'Bricolage Grotesque', sans-serif; letter-spacing: normal; }
+.stitch-marketplace .brand-mark { height: 36px; width: 36px; border-radius: 8px; background: var(--primary); color: #fff; }
+.stitch-marketplace .header-market { margin-left: 16px; }
+.stitch-marketplace .header-account { gap: 16px; }
+.stitch-marketplace .header-post { margin-left: 0; }
+.stitch-marketplace .nav-link { color: var(--muted); font-size: 14px; padding-inline: 16px; }
+.stitch-marketplace .nav-link:hover, .stitch-marketplace .nav-link-active { color: var(--ink); background: var(--inset); }
+.stitch-marketplace .header-market .nav-link { min-height: 28px; border-radius: 999px; padding-block: 4px; }
+.stitch-marketplace .header-market .nav-link-active { color: var(--primary); background: #e0e1f4; }
+.stitch-marketplace .header-account:has(.nav-link-active) { gap: 8px; }
+.stitch-marketplace .header-account:has(.nav-link-active) .nav-link { min-height: 28px; border-radius: 999px; padding: 4px 8px; }
+.stitch-marketplace .header-account .nav-link-active { color: var(--primary); background: #e0e1f4; }
+.stitch-marketplace .button-primary { justify-content: center; min-height: 40px; border-radius: 8px; padding-inline: 24px; background: var(--primary); color: white; font-size: 14px; }
+.stitch-marketplace .button-primary:hover { background: #1d4ed8; }
+.stitch-marketplace .header-post .stitch-icon { font-size: 18px; color: inherit; }
+.stitch-icon { display: inline-block; flex: none; inline-size: 1em; block-size: 1em; overflow: hidden; vertical-align: middle; white-space: nowrap; font: normal 400 18px/1 'Material Symbols Outlined'; font-feature-settings: 'liga'; }
+
+.stitch-marketplace .home-layout { gap: 48px; }
+.stitch-marketplace .market-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 1px 2px #191c1e0a; }
+.stitch-marketplace .hero-copy { display: grid; gap: 24px; padding: 48px; }
+.stitch-intro { display: grid; gap: 8px; }
+.stitch-badge { display: inline-flex; align-items: center; gap: 4px; justify-self: start; border: 1px solid var(--line); border-radius: 999px; padding: 4px 16px; background: var(--inset); color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 600; }
+.stitch-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.stitch-marketplace .hero-copy h1 { max-width: 100%; color: var(--ink); font: 700 48px/54px 'Bricolage Grotesque', sans-serif; letter-spacing: -.75px; text-wrap: balance; }
+.stitch-marketplace .hero-copy p { margin: 0; max-width: 65ch; color: var(--muted); font: 400 16px/24px 'Instrument Sans', sans-serif; text-wrap: pretty; }
+.stitch-marketplace .hero-art { min-height: 380px; position: relative; background: var(--inset); }
+.stitch-marketplace .hero-art img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
+.stitch-marketplace .hero-search { gap: 8px; padding: 4px; border-radius: 12px; border-color: var(--line); background: var(--inset); box-shadow: none; }
+.stitch-marketplace .hero-search:focus-within { border-color: var(--primary); }
+.stitch-marketplace .hero-search .button-primary { min-height: 44px; }
+.stitch-search-input { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; padding-left: 12px; color: var(--muted); }
+.stitch-marketplace .hero-search input { min-height: 44px; font-size: 14px; color: var(--ink); padding-right: 8px; }
+.stitch-marketplace .hero-search input::placeholder { color: var(--muted); }
+.stitch-trending, .stitch-marketplace .category-grid { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.stitch-trending { font-size: 12px; font-weight: 600; color: var(--muted); }
+.stitch-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 600; }
+.stitch-chip:hover { border-color: var(--primary); background: var(--inset); }
+.stitch-marketplace .category-grid .stitch-chip { min-height: 40px; }
+.stitch-marketplace .stitch-chip .stitch-icon, .stitch-link { color: var(--primary); }
+.stitch-link { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; }
+.stitch-link:hover { text-decoration: underline; }
+.stitch-trending .stitch-link { font-size: 12px; margin-inline-start: 8px; }
+.stitch-marketplace .section-heading { align-items: center; }
+.stitch-marketplace .section-heading h2 { font: 600 24px/30px 'Bricolage Grotesque', sans-serif; letter-spacing: -.2px; }
+.stitch-listing-heading { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.stitch-listing-heading > span { color: var(--muted); font-size: 12px; }
+.stitch-marketplace [aria-labelledby='latest-heading'] .section-heading { margin-bottom: 24px; }
+.stitch-listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.stitch-marketplace .listing-card { border-color: var(--line); border-radius: 12px; box-shadow: 0 1px 2px #191c1e0c; }
+.stitch-marketplace .listing-card:hover { border-color: var(--primary); box-shadow: 0 3px 8px #191c1e19; transform: none; }
+.stitch-marketplace .listing-photo { aspect-ratio: 16 / 10; background: var(--inset); color: var(--muted); }
+.stitch-card-copy { padding: 16px; }
+.stitch-card-meta, .stitch-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stitch-card-meta { color: var(--muted); font-size: 12px; line-height: 18px; }
+.stitch-card-meta span { color: var(--primary); font-weight: 600; }
+.stitch-card-copy h3 { margin-block: 4px 8px; font-size: 16px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+.stitch-marketplace .listing-card:hover h3 { color: var(--primary); }
+.stitch-card-bottom { border-top: 1px solid var(--line); padding-top: 8px; }
+.stitch-card-bottom strong { font-size: 18px; line-height: 24px; font-weight: 600; white-space: nowrap; }
+.stitch-card-bottom p { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
+.stitch-card-bottom .stitch-icon { font-size: 16px; }
+.stitch-marketplace .market-empty { border-color: var(--line); color: var(--muted); background: var(--inset); }
+.stitch-footer { border-top: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 12px; }
+.stitch-footer > div, .stitch-footer nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.stitch-footer > div { padding-block: 24px; }
+.stitch-footer p > a { color: var(--ink); font-weight: 600; font-size: 14px; margin-inline-end: 4px; }
+.stitch-footer a:hover, .stitch-footer button:hover { color: var(--primary); }
+.stitch-footer dialog { width: min(90vw, 28rem); border: 1px solid var(--line); border-radius: 12px; padding: 24px; color: var(--ink); font-size: 14px; }
+.stitch-footer dialog::backdrop { background: #191c1e66; }
+.stitch-footer dialog h2 { font-size: 20px; font-weight: 600; }
+.stitch-footer dialog p { margin-block: 12px 20px; }
+.stitch-footer dialog button:hover { color: white; }
+
+@media (max-width: 1023px) {
+  .stitch-marketplace .market-hero { grid-template-columns: minmax(0, 1fr); }
+  .stitch-marketplace .hero-copy { padding: 32px; }
+  .stitch-marketplace .hero-art { min-height: 280px; }
+  .stitch-listings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .stitch-marketplace .page-width { padding-inline: 16px; }
+  .stitch-marketplace .header-layout { gap: 4px 8px; }
+  .stitch-marketplace .header-market { margin-inline: auto; }
+  .stitch-marketplace .header-account { gap: 4px; }
+  .stitch-marketplace .nav-link { padding-inline: 6px; }
+  .stitch-marketplace .header-post .button-primary { padding-inline: 10px; }
+  .stitch-marketplace .hero-copy { padding: 24px; }
+  .stitch-marketplace .hero-copy h1 { font-size: 32px; line-height: 38px; letter-spacing: -.5px; }
+  .stitch-marketplace .hero-art { min-height: 210px; }
+  .stitch-marketplace .home-layout { gap: 32px; }
+  .stitch-listings { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .stitch-marketplace .hero-search { flex-direction: column; align-items: stretch; }
+  .stitch-marketplace .hero-search .button-primary { width: 100%; }
+  .stitch-marketplace .brand { font-size: 17px; gap: 5px; }
+  .stitch-marketplace .brand-mark { width: 30px; height: 30px; }
+}

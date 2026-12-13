@@ -5,14 +5,20 @@ import { marketplace } from '../api/marketplace.js';
 import AdGrid from '../components/AdGrid.jsx';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import { useToast } from '../hooks/useToast.js';
+import './saved-ads.css';
 
 const statusLabels = { active: 'Active', pending: 'Pending review', sold: 'Sold', rejected: 'Rejected' };
+const statusOrder = ['active', 'sold', 'pending', 'rejected'];
 
 function SavedAds({ favorites = false }) {
   const [revision, setRevision] = useState(0);
   const [pending, setPending] = useState(null);
+  const [status, setStatus] = useState('active');
   const showToast = useToast();
   const result = useMarketplaceQuery(favorites ? marketplace.favorites : marketplace.mine, revision);
+  const ads = result.data?.ads ?? [];
+  const counts = Object.fromEntries(statusOrder.map((value) => [value, ads.filter((ad) => ad.status === value).length]));
+  const visible = !favorites && result.data ? { ...result, data: { ...result.data, ads: ads.filter((ad) => ad.status === status) } } : result;
 
   async function update(id, action, message) {
     setPending(id);
@@ -32,37 +38,51 @@ function SavedAds({ favorites = false }) {
     void update(ad.id, marketplace.delete, 'Ad deleted.');
   }
 
-  function actions(ad) {
+  function imageOverlay(ad) {
     if (favorites) {
       return (
-        <button type="button" className="button-secondary" disabled={pending !== null} onClick={() => update(ad.id, marketplace.removeFavorite, 'Removed from favorites.')}>
-          {pending === ad.id ? 'Removing…' : 'Remove favorite'}
+        <button type="button" className="saved-heart" aria-label={`Remove ${ad.title} from favorites`} disabled={pending !== null} onClick={() => update(ad.id, marketplace.removeFavorite, 'Removed from favorites.')}>
+          <span aria-hidden="true">♥</span>
         </button>
       );
     }
+    return <span className={`managed-status managed-status-${ad.status}`}>{statusLabels[ad.status]}</span>;
+  }
 
+  function actions(ad) {
     return (
-      <div className="space-y-2" aria-busy={pending === ad.id}>
-        <p className="text-sm font-semibold">{statusLabels[ad.status]}</p>
+      <div aria-busy={pending === ad.id}>
         {ad.rejectionReason && <p className="break-words text-sm text-red-700">{ad.rejectionReason}</p>}
-        <div className="flex flex-wrap items-center gap-2">
-          <Link className="button-secondary" to={`/ads/${ad.id}/edit`}>Edit</Link>
+        <div className="managed-controls">
+          <Link className="managed-control" to={`/ads/${ad.id}/edit`}>Edit</Link>
           {ad.status === 'active' && (
-            <button type="button" className="button-secondary" disabled={pending !== null} onClick={() => update(ad.id, marketplace.markSold, 'Ad marked as sold.')}>Mark as sold</button>
+            <button type="button" className="managed-control" disabled={pending !== null} onClick={() => update(ad.id, marketplace.markSold, 'Ad marked as sold.')}>Mark as sold</button>
           )}
-          <button type="button" className="px-2 py-2 text-sm font-semibold text-red-700 hover:underline disabled:opacity-60" disabled={pending !== null} onClick={() => deleteAd(ad)}>Delete</button>
+          <button type="button" className="managed-delete" disabled={pending !== null} onClick={() => deleteAd(ad)}>Delete</button>
         </div>
       </div>
     );
   }
 
   return (
-    <section className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="page-heading">{favorites ? 'Favorites' : 'My Ads'}</h1>
-        <Link className={favorites ? 'button-secondary' : 'button-primary'} to={favorites ? '/ads' : '/post-ad'}>{favorites ? 'Browse ads' : 'Post ad'}</Link>
+    <section className="stitch-saved">
+      <div className="stitch-saved-heading">
+        <div>
+          <h1>{favorites ? 'Favorites' : 'My Ads'}</h1>
+          <p>{favorites ? 'Listings you saved to compare or message sellers later.' : 'Manage your active listings, update pricing, or mark items as sold.'}</p>
+        </div>
+        {favorites ? (result.data && <p className="saved-count" aria-live="polite">{ads.length} saved {ads.length === 1 ? 'ad' : 'ads'}</p>) : (
+          <div className="managed-status-picker" role="group" aria-label="Filter my ads by status">
+            {statusOrder.filter((value) => value === 'active' || value === 'sold' || value === status || counts[value] > 0).map((value) => (
+              <button className="stitch-chip" type="button" key={value} aria-pressed={value === status} onClick={() => setStatus(value)}>
+                {statusLabels[value]}{result.data && ` (${counts[value]})`}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
-      <AdGrid result={result} actions={actions} emptyMessage={favorites ? 'You have no active favorites.' : 'You haven’t posted any ads yet.'} />
+      <AdGrid result={visible} actions={favorites ? undefined : actions} imageOverlay={imageOverlay} stitch managed={!favorites}
+        emptyMessage={favorites ? 'You have no active favorites.' : ads.length ? `You have no ads with status: ${statusLabels[status]}.` : 'You haven’t posted any ads yet.'} />
     </section>
   );
 }

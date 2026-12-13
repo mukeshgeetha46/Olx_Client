@@ -6,7 +6,7 @@ import { marketplace } from '../api/marketplace.js';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import { useToast } from '../hooks/useToast.js';
 
-function FavoriteButton({ id }) {
+export function FavoriteButton({ id }) {
   const showToast = useToast();
   const saved = useMarketplaceQuery(marketplace.favorite, id);
   const [selection, setSelection] = useState(null);
@@ -27,11 +27,11 @@ function FavoriteButton({ id }) {
 
   return (
     <button
-      type="button" onClick={toggle} aria-pressed={favorite}
-      className="button-secondary aria-pressed:border-emerald-800 aria-pressed:bg-emerald-50"
+      type="button" onClick={toggle} aria-pressed={favorite} aria-label={favorite ? 'Remove favorite' : 'Favorite ad'}
+      className="stitch-detail-favorite"
       disabled={saved.loading || Boolean(saved.error) || saving}
     >
-      {saved.loading ? 'Loading favorite…..' : (saving ? 'Saving…' : 'Favorite')}
+      <span className="stitch-icon" aria-hidden="true">favorite</span>
     </button>
   );
 }
@@ -77,14 +77,11 @@ export default function AdActions({ ad, user }) {
   const location = useLocation();
 
   return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-3">
+    <div className="stitch-detail-actions">
       {user ? (
-        <>
-          <FavoriteButton id={ad.id} />
-          {user.id !== ad.seller.id && <ReportForm id={ad.id} />}
-        </>
+        user.id !== ad.seller.id && <ReportForm id={ad.id} />
       ) : (
-        <Link className="text-link text-sm" to="/login" state={{ from: location }}>Sign in to favorite or report this ad</Link>
+        <Link className="stitch-link" to="/login" state={{ from: location }}>Sign in to favorite or report this ad</Link>
       )}
     </div>
   );

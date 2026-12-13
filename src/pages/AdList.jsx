@@ -5,15 +5,39 @@ import AdGrid from '../components/AdGrid.jsx';
 import CategoryOptions from '../components/CategoryOptions.jsx';
 import Field from '../components/Field.jsx';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
-import { validatePrice } from '../utils/price.js';
+import { formatRupees, validatePrice } from '../utils/price.js';
+import './browse.css';
 
 const filterFields = ['q', 'categoryId', 'minPrice', 'maxPrice', 'location', 'sort'];
+const blankFilters = Object.fromEntries(filterFields.map((field) => [field, '']));
+const sortLabels = { 'price-asc': 'Price: Low to high', 'price-desc': 'Price: High to low' };
 
 function Filters({ query, categories, setQuery }) {
   const defaultValues = Object.fromEntries(filterFields.map((field) => [field, query.get(field) ?? '']));
   if (defaultValues.sort === 'newest') defaultValues.sort = '';
-  const { register, handleSubmit, setError, formState: { errors } } = useForm({ defaultValues });
+  const { register, handleSubmit, reset, setError, formState: { errors } } = useForm({ defaultValues });
   const priceRule = (value) => !value.trim() || validatePrice(value);
+  const selectedCategory = categories.find(({ id }) => String(id) === defaultValues.categoryId);
+  const chips = [
+    ['q', defaultValues.q],
+    ['categoryId', defaultValues.categoryId && (selectedCategory?.name ?? 'Selected category')],
+    ['location', defaultValues.location],
+    ['minPrice', defaultValues.minPrice && `Min ${formatRupees(defaultValues.minPrice)}`],
+    ['maxPrice', defaultValues.maxPrice && `Max ${formatRupees(defaultValues.maxPrice)}`],
+    ['sort', sortLabels[defaultValues.sort]],
+  ].filter(([, label]) => label);
+
+  function removeFilter(field) {
+    const next = new URLSearchParams(query);
+    next.delete(field);
+    next.delete('page');
+    setQuery(next);
+  }
+
+  function resetFilters() {
+    reset(blankFilters);
+    if (query.size > 0) setQuery({});
+  }
 
   function apply(values) {
     if (values.minPrice.trim() && values.maxPrice.trim() && Number(values.minPrice) > Number(values.maxPrice)) {
@@ -28,32 +52,47 @@ function Filters({ query, categories, setQuery }) {
   }
 
   return (
-    <form className="panel grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" onSubmit={handleSubmit(apply)} noValidate>
-      <Field id="keyword" label="Keyword" type="search" maxLength={150} registration={register('q')} />
-      <div className="space-y-1.5">
-        <label htmlFor="category-filter" className="block text-sm font-semibold text-slate-700">Category</label>
-        <select id="category-filter" className="field" {...register('categoryId')}>
-          <option value="">All categories</option>
-          {defaultValues.categoryId && !categories.some(({ id }) => String(id) === defaultValues.categoryId) && (
-            <option value={defaultValues.categoryId}>Selected category</option>
-          )}
-          <CategoryOptions categories={categories} />
-        </select>
+    <form className="stitch-filter-panel" aria-label="Filter listings" onSubmit={handleSubmit(apply)} noValidate>
+      <div className="stitch-filter-fields">
+        <div className="stitch-keyword">
+          <Field id="keyword" label="Keyword" type="search" placeholder="Search title or brand" maxLength={150} registration={register('q')} />
+          <span className="stitch-icon" aria-hidden="true">search</span>
+        </div>
+        <div>
+          <label htmlFor="category-filter">Category</label>
+          <select id="category-filter" className="field" {...register('categoryId')}>
+            <option value="">All categories</option>
+            {defaultValues.categoryId && !selectedCategory && <option value={defaultValues.categoryId}>Selected category</option>}
+            <CategoryOptions categories={categories} />
+          </select>
+        </div>
+        <Field id="location-filter" label="Location" placeholder="Any city" maxLength={150} registration={register('location')} />
+        <div className="stitch-price-fields">
+          <Field id="min-price" label="Min price" placeholder="₹0" inputMode="decimal" error={errors.minPrice?.message} registration={register('minPrice', { validate: priceRule })} />
+          <Field id="max-price" label="Max price" placeholder="₹60,000" inputMode="decimal" error={errors.maxPrice?.message} registration={register('maxPrice', { validate: priceRule })} />
+        </div>
+        <div>
+          <label htmlFor="sort">Sort by</label>
+          <select id="sort" className="field" {...register('sort')}>
+            <option value="">Newest</option>
+            {Object.entries(sortLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </div>
       </div>
-      <Field id="location-filter" label="Location" maxLength={150} registration={register('location')} />
-      <Field id="min-price" label="Minimum price" inputMode="decimal" error={errors.minPrice?.message} registration={register('minPrice', { validate: priceRule })} />
-      <Field id="max-price" label="Maximum price" inputMode="decimal" error={errors.maxPrice?.message} registration={register('maxPrice', { validate: priceRule })} />
-      <div className="space-y-1.5">
-        <label htmlFor="sort" className="block text-sm font-semibold text-slate-700">Sort by</label>
-        <select id="sort" className="field" {...register('sort')}>
-          <option value="">Newest</option>
-          <option value="price-asc">Price low to high</option>
-          <option value="price-desc">Price high to low</option>
-        </select>
-      </div>
-      <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-3">
-        <button className="button-primary" type="submit">Apply filters</button>
-        {query.size > 0 && <Link className="text-link text-sm" to="/ads">Clear filters</Link>}
+      <div className="stitch-filter-bar">
+        <div className="stitch-active-filters" aria-label="Active filters">
+          <span>Active filters:</span>
+          {chips.length === 0 && <span>None</span>}
+          {chips.map(([field, label]) => (
+            <button key={field} className="stitch-filter-chip" aria-label={`Remove ${label} filter`} type="button" onClick={() => removeFilter(field)}>
+              <span>{label}</span><span aria-hidden="true">×</span>
+            </button>
+          ))}
+        </div>
+        <div className="stitch-filter-actions">
+          <button className="button-secondary" type="button" onClick={resetFilters}>Reset filters</button>
+          <button className="button-primary" type="submit">Apply filters</button>
+        </div>
       </div>
     </form>
   );
@@ -73,14 +112,19 @@ export default function AdList() {
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="page-heading">Browse ads</h1>
+    <div className="stitch-browse">
+      <section className="stitch-browse-heading" aria-labelledby="browse-title">
+        <div>
+          <h1 id="browse-title">Browse ads</h1>
+          <p>Filter verified local listings by keyword, category, city, and price range.</p>
+        </div>
+        <span className="stitch-result-count" aria-live="polite">{ads.data ? `${ads.data.total} ${ads.data.total === 1 ? 'ad' : 'ads'} found` : ''}</span>
+      </section>
       {categories.loading ? <p role="status" className="text-slate-600">Loading filters…</p> : (
         <Filters key={serial} query={query} setQuery={setQuery} categories={categories.data ?? []} />
       )}
-      <section className="space-y-4" aria-labelledby="results-heading">
-        <h2 className="text-xl font-semibold" id="results-heading">{ads.data ? `${ads.data.total} ${ads.data.total === 1 ? 'ad' : 'ads'}` : 'Results'}</h2>
-        <AdGrid result={ads} emptyMessage={ads.data?.total ? 'There are no ads on this page.' : 'No active ads match your search.'} />
+      <section aria-label="Results">
+        <AdGrid result={ads} emptyMessage={ads.data?.total ? 'There are no ads on this page.' : 'No active ads match your search.'} stitch />
       </section>
       {ads.data?.totalPages > 0 && (ads.data.totalPages > 1 || ads.data.page > 1) && (
         <nav aria-label="Ad pages" className="flex flex-wrap items-center gap-3 text-sm">

@@ -4,8 +4,11 @@ import { Link } from 'react-router-dom';
 import { chatApi } from '../api/chat.js';
 import { apiErrorMessage } from '../api/http.js';
 import { useToast } from '../hooks/useToast.js';
+import { formatRupees } from '../utils/price.js';
+import ChatAvatar from './ChatAvatar.jsx';
 
-const messageTime = new Intl.DateTimeFormat(undefined, { dateStyle: 'short', timeStyle: 'short' });
+const messageTime = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
+const fullTime = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
 function mergeMessages(first, second) {
   return [...new Map([...first, ...second].map((message) => [message.id, message])).values()]
@@ -102,16 +105,18 @@ export default function ChatThread({ id, userId, socket, connected, status }) {
   }
 
   return (
-    <section className="min-w-0 rounded-xl border border-slate-200 bg-white" aria-label="Conversation">
-      <div className="space-y-2 border-b border-slate-200 p-4 sm:p-5">
-        <Link className="text-link inline-block text-sm lg:hidden" to="/chat">Back to chats</Link>
+    <section className="stitch-chat-thread" aria-label="Conversation">
+      <div className="stitch-chat-thread-header">
+        <Link className="stitch-link stitch-chat-back" to="/chat"><span className="stitch-icon" aria-hidden="true">arrow_back</span>Back to chats</Link>
         {thread && (
-          <>
-            <h2 className="break-words text-xl font-bold">{thread.conversation.peer.name}</h2>
-            {thread.conversation.ad.status === 'active' ? (
-              <Link className="text-link break-words text-sm" to={`/ads/${thread.conversation.ad.id}`}>{thread.conversation.ad.title}</Link>
-            ) : <p className="break-words text-sm text-slate-600">{thread.conversation.ad.title}</p>}
-          </>
+          <div className="stitch-chat-peer">
+            <ChatAvatar peer={thread.conversation.peer} />
+            <div className="stitch-chat-peer-copy">
+              <h2>{thread.conversation.peer.name}</h2>
+              <p>{thread.conversation.ad.title}{thread.conversation.ad.price != null && ` · ${formatRupees(thread.conversation.ad.price)}`}</p>
+            </div>
+            {thread.conversation.ad.status === 'active' && <Link className="stitch-chat-view" to={`/ads/${thread.conversation.ad.id}`}>View ad</Link>}
+          </div>
         )}
         {status && <p role="status" className="text-sm text-slate-600">{status}</p>}
       </div>
@@ -120,22 +125,22 @@ export default function ChatThread({ id, userId, socket, connected, status }) {
       {!thread && !error && <p role="status" className="p-4 text-slate-600 sm:p-5">Loading messages…</p>}
       {thread && (
         <>
-          <div ref={log} className="h-[min(55vh,32rem)] overflow-y-auto bg-slate-50 p-4 sm:p-5">
+          <div ref={log} className="stitch-message-scroll">
             {thread.before && (
               <button className="button-secondary mx-auto mb-4 flex" type="button" disabled={loadingEarlier} onClick={loadEarlier}>
                 {loadingEarlier ? 'Loading earlier messages…' : 'Load earlier messages'}
               </button>
             )}
             {thread.messages.length ? (
-              <ol role="log" aria-label="Messages" className="flex flex-col gap-3">
+              <ol role="log" aria-label="Messages" className="stitch-message-list">
                 {thread.messages.map((message) => {
                   const own = message.senderId === userId;
                   return (
-                    <li key={message.id} className={`max-w-[90%] rounded-xl border px-3 py-2 sm:max-w-[75%] ${own ? 'self-end border-emerald-100 bg-emerald-100' : 'self-start border-slate-200 bg-white'}`}>
-                      <p className="whitespace-pre-wrap break-words text-sm sm:text-base">{message.body}</p>
-                      <p className="mt-1 flex flex-wrap gap-x-2 text-xs text-slate-600">
-                        <span>{own ? 'You' : thread.conversation.peer.name}</span>
-                        <time dateTime={message.createdAt}>{messageTime.format(new Date(message.createdAt))}</time>
+                    <li key={message.id} className={`stitch-message${own ? ' stitch-message-own' : ''}`}>
+                      <p className="stitch-message-body">{message.body}</p>
+                      <p className="stitch-message-meta">
+                        <span>{own ? 'You' : thread.conversation.peer.name} · </span>
+                        <time dateTime={message.createdAt} title={fullTime.format(new Date(message.createdAt))}>{messageTime.format(new Date(message.createdAt)).toUpperCase()}</time>
                       </p>
                     </li>
                   );
@@ -143,11 +148,11 @@ export default function ChatThread({ id, userId, socket, connected, status }) {
               </ol>
             ) : <p className="text-sm text-slate-600">No messages yet.</p>}
           </div>
-          <form className="space-y-2 border-t border-slate-200 p-4 sm:p-5" onSubmit={handleSubmit(send)} noValidate>
-            <label className="block text-sm font-semibold" htmlFor="chat-message">Message</label>
-            <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-start">
+          <form className="stitch-chat-composer" onSubmit={handleSubmit(send)} noValidate>
+            <label className="sr-only" htmlFor="chat-message">Message</label>
+            <div className="stitch-composer-row">
               <textarea
-                id="chat-message" rows={2} maxLength={2000} className="field min-w-0 resize-y"
+                id="chat-message" rows={1} maxLength={2000} className="field" placeholder={`Write a message to ${thread.conversation.peer.name}…`}
                 aria-invalid={Boolean(errors.body)} aria-describedby={errors.body ? 'chat-message-error' : undefined}
                 {...register('body', { validate: (body) => Boolean(body.trim()) || 'Enter a message.' })}
               />

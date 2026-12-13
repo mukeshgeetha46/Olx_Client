@@ -1,36 +1,117 @@
-import { adminApi } from '../../api/admin.js';
-import { useMarketplaceQuery } from '../../hooks/useMarketplaceQuery.js';
+import { Link, useOutletContext } from 'react-router-dom';
 
-export default function AdminDashboard() {
-  const { data, error, loading } = useMarketplaceQuery(adminApi.dashboard);
+const statuses = [
+  ['active', 'Active', '#0037b0'],
+  ['sold', 'Sold', '#157a36'],
+  ['pending', 'Pending', '#aa4d00'],
+  ['rejected', 'Rejected', '#ba1a1a'],
+];
 
-  if (loading) return <p role="status" className="text-slate-600">Loading dashboard…</p>;
-  if (error) return <p className="text-slate-700">{error}</p>;
+const barColors = ['#0037b0', '#1e4bd3', '#4c588d', '#1e4bd3', '#772800'];
+const formatCount = (count) => count.toLocaleString();
+const plural = (count, one, many) => count === 1 ? one : many;
 
-  const metrics = [['Total users', data.totalUsers], ['Total ads', data.totalAds], ['Pending reports', data.pendingReports]];
+function StatusChart({ total, counts }) {
+  let offset = 0;
+  const segments = statuses.map(([status, , color]) => {
+    const start = offset;
+    offset += total ? (counts[status] / total) * 100 : 0;
+    return `${color} ${start}% ${offset}%`;
+  });
+  const background = total ? `conic-gradient(${segments.join(', ')})` : 'var(--inset)';
 
   return (
-    <div className="space-y-5">
-      <h2 className="text-xl font-bold">Dashboard</h2>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {metrics.map(([label, count]) => (
-          <div className="panel space-y-1" key={label}>
-            <dt className="text-sm font-medium text-slate-600">{label}</dt>
-            <dd className="break-words text-3xl font-bold text-emerald-900">{count.toLocaleString()}</dd>
-          </div>
-        ))}
-      </dl>
-      <section className="panel space-y-3" aria-labelledby="ad-status-heading">
-        <h3 id="ad-status-heading" className="text-lg font-bold">Ads by status</h3>
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {Object.entries(data.adsByStatus).map(([status, count]) => (
+    <section className="admin-card admin-chart" aria-labelledby="ad-status-heading">
+      <header className="admin-chart-heading">
+        <div>
+          <h2 id="ad-status-heading">Ads by status</h2>
+          <p>Distribution across {formatCount(total)} total {plural(total, 'ad', 'ads')}</p>
+        </div>
+        <Link className="admin-link" to="/admin/ads?status=pending">Moderate</Link>
+      </header>
+      <div className="admin-status-chart">
+        <div className="admin-donut" style={{ background }} aria-hidden="true">
+          <div><strong>{formatCount(total)}</strong><small>Total ads</small></div>
+        </div>
+        <dl className="admin-legend">
+          {statuses.map(([status, title, color]) => (
             <div key={status}>
-              <dt className="text-sm capitalize text-slate-600">{status}</dt>
-              <dd className="break-words text-2xl font-semibold">{count.toLocaleString()}</dd>
+              <dt><span style={{ backgroundColor: color }} />{title}</dt>
+              <dd>{formatCount(counts[status])} ({total ? Math.round(counts[status] / total * 100) : 0}%)</dd>
             </div>
           ))}
         </dl>
-      </section>
+      </div>
+    </section>
+  );
+}
+
+function CategoryChart({ categories }) {
+  const largest = categories[0]?.count ?? 0;
+  const magnitude = 10 ** Math.floor(Math.log10(Math.max(1, largest / 3)));
+  const step = Math.max(1, Math.ceil(largest / (3 * magnitude)) * magnitude);
+  const max = step * 3;
+
+  return (
+    <section className="admin-card admin-chart" aria-labelledby="admin-category-chart-heading">
+      <header className="admin-chart-heading">
+        <div>
+          <h2 id="admin-category-chart-heading">Listings by category</h2>
+          <p>Active inventory volume across top categories</p>
+        </div>
+        <Link className="admin-link" to="/admin/categories">Manage categories</Link>
+      </header>
+      {categories.length ? (
+        <div className="admin-category-chart">
+          <div className="admin-axis" aria-hidden="true">
+            {[max, step * 2, step, 0].map((tick) => <div key={tick}><span>{formatCount(tick)}</span></div>)}
+          </div>
+          <ul className="admin-bars" aria-label="Active listings by category">
+            {categories.map(({ id, name, count }, index) => (
+              <li key={id}>
+                <div className="admin-bar-column">
+                  <div className="admin-bar" style={{ '--bar-height': `${count / max * 100}%`, '--bar-color': barColors[index] }}>
+                    <strong>{formatCount(count)}</strong>
+                  </div>
+                </div>
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : <p className="admin-chart-empty">No active listings yet.</p>}
+    </section>
+  );
+}
+
+export default function AdminDashboard() {
+  const { data, error, loading } = useOutletContext();
+
+  if (loading) return <p role="status" className="admin-notice">Loading dashboard…</p>;
+  if (error) return <p role="alert" className="admin-notice">{error}</p>;
+
+  const active = data.adsByStatus.active;
+  const metrics = [
+    ['Total users', data.totalUsers, 'group', `${formatCount(data.newUsers)} joined in the last 7 days`],
+    ['Total ads', data.totalAds, 'storefront', `${formatCount(active)} active ${plural(active, 'listing', 'listings')}`],
+    ['Pending reports', data.pendingReports, 'flag', data.pendingReports ? 'Awaiting review' : 'Queue clear'],
+  ];
+
+  return (
+    <div className="admin-stack">
+      <dl className="admin-metrics">
+        {metrics.map(([label, count, icon, detail]) => (
+          <div className="admin-card admin-metric" key={label}>
+            <dt>{label}</dt>
+            <dd><strong>{formatCount(count)}</strong><small>{detail}</small></dd>
+            <span className="admin-metric-icon" aria-hidden="true"><span className="stitch-icon">{icon}</span></span>
+          </div>
+        ))}
+      </dl>
+      <div className="admin-charts">
+        <StatusChart total={data.totalAds} counts={data.adsByStatus} />
+        <CategoryChart categories={data.activeAdsByCategory} />
+      </div>
     </div>
   );
 }

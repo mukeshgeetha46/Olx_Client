@@ -1,4 +1,9 @@
 const formatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+export function formatRupees(value) {
+  return rupees.format(value);
+}
 
 export function formatPrice(value) {
   return formatter.format(Number(value));

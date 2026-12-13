@@ -1,0 +1,25 @@
+.stitch-saved { display: grid; gap: 32px; }
+.stitch-saved-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; }
+.stitch-saved-heading h1 { margin-bottom: 4px; font: 700 32px/38px 'Bricolage Grotesque', sans-serif; letter-spacing: -.25px; }
+.stitch-saved-heading p { color: var(--muted); font-size: 14px; line-height: 20px; }
+.saved-count { font-weight: 600; }
+.managed-status-picker { display: flex; flex-wrap: wrap; align-items: center; align-self: center; gap: 8px; }
+.managed-status-picker .stitch-chip { min-height: 36px; }
+.managed-status-picker .stitch-chip[aria-pressed='true'] { border-color: var(--primary); background: var(--primary); color: #fff; }
+.managed-status, .saved-heart { position: absolute; top: 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.managed-status { left: 12px; padding: 4px 8px; color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 600; pointer-events: none; }
+.managed-status-active { color: #15803d; }
+.managed-status-pending { color: #92400e; }
+.managed-status-rejected { color: #b91c1c; }
+.saved-heart { right: 12px; display: grid; width: 36px; height: 36px; place-items: center; color: #b91c1c; font-size: 19px; line-height: 1; }
+.saved-heart:hover { border-color: #b91c1c; background: #fff1f1; }
+.saved-heart:disabled, .managed-controls button:disabled { opacity: .6; }
+.managed-card-price { display: block; font-size: 18px; line-height: 24px; font-weight: 600; }
+.managed-card-actions { margin-inline: 16px; padding-block: 8px 16px; border-top: 1px solid var(--line); }
+.managed-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; font-weight: 600; }
+.managed-control { padding: 4px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.managed-control:hover { border-color: var(--primary); color: var(--primary); }
+.managed-delete { margin-inline-start: auto; padding: 4px 8px; color: #b91c1c; }
+.managed-delete:hover { text-decoration: underline; }
+
+@media (max-width: 767px) { .stitch-saved { gap: 24px; } }

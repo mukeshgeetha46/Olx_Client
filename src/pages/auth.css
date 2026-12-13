@@ -1,0 +1,34 @@
+.stitch-marketplace .stitch-auth-shell { min-height: 100dvh; display: grid; place-items: center; padding-block: 80px 24px; }
+.stitch-auth { width: 100%; max-width: 448px; }
+.stitch-auth > header, .stitch-auth-switch { text-align: center; }
+.stitch-auth > header .brand { font-size: 24px; line-height: 28px; }
+.stitch-auth > header .brand-mark { width: 40px; height: 40px; }
+.stitch-auth > header .brand-mark .stitch-icon { font-size: 22px; }
+.stitch-auth h1 { margin-top: 8px; font: 700 32px/38px 'Bricolage Grotesque', sans-serif; letter-spacing: -.25px; }
+.stitch-auth > header p, .stitch-auth-switch { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.stitch-auth-card { display: grid; gap: 16px; margin-block: 24px; padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 1px 2px #191c1e0a; }
+.stitch-auth-field { display: grid; gap: 4px; }
+.stitch-auth-label { display: flex; align-items: start; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; font-weight: 600; }
+.stitch-auth-input { position: relative; }
+.stitch-auth-input .field { min-height: 40px; padding: 8px 16px; border-radius: 8px; border-color: var(--line); color: var(--ink); font-size: 14px; line-height: 20px; }
+.stitch-auth-input .field::placeholder { color: var(--muted); }
+.stitch-auth-input .field[aria-invalid='true'] { border-color: #ba1a1a; }
+.stitch-auth-input.has-icon .field { padding-inline-start: 40px; }
+.stitch-auth-input.has-accessory .field { padding-inline-end: 44px; }
+.stitch-auth-input > .stitch-icon { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+.stitch-password-toggle { position: absolute; inset: 1px 1px 1px auto; display: grid; place-items: center; width: 40px; border-radius: 7px; color: var(--muted); }
+.stitch-password-toggle:hover { color: var(--primary); background: var(--inset); }
+.stitch-auth-card .button-primary { min-height: 44px; margin-top: 4px; }
+.stitch-auth-link { color: var(--primary); font-weight: 600; }
+.stitch-auth-link:hover { text-decoration: underline; }
+.stitch-auth-switch .stitch-auth-link { margin-inline-start: 4px; }
+.stitch-auth-dialog { width: min(calc(100% - 32px), 340px); padding: 24px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+.stitch-auth-dialog::backdrop { background: #191c1e66; }
+.stitch-auth-dialog h2 { font-size: 20px; font-weight: 600; }
+.stitch-auth-dialog p { margin-block: 12px 20px; color: var(--muted); }
+
+@media (max-width: 480px) {
+  .stitch-marketplace .stitch-auth-shell { padding-block: 24px; }
+  .stitch-auth-card { padding: 24px; }
+  .stitch-auth h1 { font-size: 28px; line-height: 34px; }
+}

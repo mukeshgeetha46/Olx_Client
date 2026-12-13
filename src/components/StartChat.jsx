@@ -22,6 +22,7 @@ export default function StartChat({ adId, user }) {
     }
   }
 
-  if (!user) return <Link className="button-primary mt-4" to="/login" state={{ from: location }}>Chat with seller</Link>;
-  return <button className="button-primary mt-4" type="button" onClick={start} disabled={opening}>{opening ? 'Opening chat…' : 'Chat with seller'}</button>;
+  const icon = <span className="stitch-icon" aria-hidden="true">chat_bubble</span>;
+  if (!user) return <Link className="button-primary stitch-chat-seller" to="/login" state={{ from: location }}>{icon} Chat with seller</Link>;
+  return <button className="button-primary stitch-chat-seller" type="button" onClick={start} disabled={opening}>{icon} {opening ? 'Opening chat…' : 'Chat with seller'}</button>;
 }

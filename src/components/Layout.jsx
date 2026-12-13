@@ -13,6 +13,10 @@ export default function Layout() {
   const [signingOut, setSigningOut] = useState(false);
   const showToast = useToast();
   const { pathname } = useLocation();
+  const authPage = /^\/(?:login|register)\/?$/i.test(pathname);
+  const stitchMarketplace = authPage || pathname === '/' || /^\/(?:admin(?:\/[^/]+)?|ads(?:\/[^/]+(?:\/edit)?)?|chat(?:\/[^/]+)?|my-ads|favorites|profile|post-ad)\/?$/i.test(pathname);
+  const help = useRef(null);
+  const [footerTopic, setFooterTopic] = useState('Help');
   const content = useRef(null);
 
   useEffect(() => {
@@ -36,17 +40,17 @@ export default function Layout() {
   }
 
   return (
-    <>
-      <header className="site-header">
+    <div className={stitchMarketplace ? 'stitch-marketplace' : undefined}>
+      {!authPage && <header className="site-header">
         <div className="page-width header-layout">
           <Link className="brand" to="/">
-            <span className="brand-mark" aria-hidden="true"><i /></span>
-            <span>QuickSell KJHJHLJHG</span>
+            <span className="brand-mark" aria-hidden="true">{stitchMarketplace ? <span className="stitch-icon">north_east</span> : <i />}</span>
+            <span>QuickSell</span>
           </Link>
           <nav aria-label="Marketplace" className="header-market">
-            <NavLink to="/ads" className={linkClass}>Browse ads</NavLink>
+            <NavLink to="/ads" end className={linkClass}>Browse ads</NavLink>
           </nav>
-          <div className="header-post"><Link className="button-primary" to="/post-ad"><span aria-hidden="true">+</span> Post ad</Link></div>
+          <div className="header-post"><Link className="button-primary" to="/post-ad"><span aria-hidden="true" className={stitchMarketplace ? 'stitch-icon' : undefined}>{stitchMarketplace ? 'add_circle' : '+'}</span> Post ad</Link></div>
           <nav aria-label="Account" className="header-account">
             {!loading && (user ? (
               <>
@@ -67,10 +71,19 @@ export default function Layout() {
             ))}
           </nav>
         </div>
-      </header>
-      <main ref={content} className="page-width site-main">
+      </header>}
+      <main ref={content} className={`page-width site-main${authPage ? ' stitch-auth-shell' : ''}`}>
         <Outlet />
       </main>
-    </>
+      {stitchMarketplace && !authPage && <footer className="stitch-footer">
+        <div className="page-width"><p><Link to="/">QuickSell</Link> <span>· Local secondhand classifieds</span></p>
+          <nav aria-label="Footer"><Link to="/ads">Browse ads</Link>{['Safety tips', 'Help'].map((topic) => <button key={topic} type="button" onClick={() => { setFooterTopic(topic); help.current.showModal(); }}>{topic}</button>)}</nav>
+        </div>
+        <dialog ref={help} aria-labelledby="footer-topic"><h2 id="footer-topic">{footerTopic}</h2>
+          <p>{footerTopic === 'Safety tips' ? 'Keep conversations in QuickSell chat and use Report ad if a listing looks suspicious.' : 'Use Browse ads to find an item, Post ad to create a listing, or My Ads to manage your posts.'}</p>
+          <form method="dialog"><button className="button-primary">Close</button></form>
+        </dialog>
+      </footer>}
+    </div>
   );
 }

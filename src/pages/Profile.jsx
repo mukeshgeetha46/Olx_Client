@@ -4,6 +4,7 @@ import { apiErrorMessage, mediaUrl } from '../api/http.js';
 import Field from '../components/Field.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
+import './profile.css';
 
 const imageTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -50,26 +51,32 @@ export default function Profile() {
   const image = previewUrl ?? (user.avatarUrl ? mediaUrl(user.avatarUrl) : null);
 
   return (
-    <section className="mx-auto max-w-2xl">
-      <h1 className="page-heading mb-5">Profile</h1>
-      <form className="panel space-y-6" onSubmit={handleSubmit(save)} noValidate>
-        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-100 text-2xl font-semibold text-emerald-900">
+    <section className="stitch-profile" aria-labelledby="profile-heading">
+      <header>
+        <h1 id="profile-heading">Profile</h1>
+        <p>Keep your seller details and contact information up to date for buyers.</p>
+      </header>
+      <form className="stitch-profile-card" onSubmit={handleSubmit(save)} noValidate>
+        <div className="stitch-profile-photo">
+          <div className="stitch-profile-avatar">
             {image ? <img className="h-full w-full object-cover" alt="Profile avatar" src={image} /> : <span aria-hidden="true">{user.name.slice(0, 1).toUpperCase()}</span>}
           </div>
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <label className="block text-sm font-semibold text-slate-700" htmlFor="avatar">Profile photo</label>
-            <input
-              id="avatar"
-              className="block w-full text-sm text-slate-700 file:mr-2 file:cursor-pointer file:rounded-md file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:font-semibold file:text-emerald-900"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              aria-invalid={Boolean(errors.avatar)}
-              aria-describedby={errors.avatar ? 'avatar-help avatar-error' : 'avatar-help'}
-              {...register('avatar', { validate: (files) => validateAvatar(files?.[0]) })}
-            />
-            <p id="avatar-help" className="text-sm text-slate-500">JPG, PNG, or WebP up to 5 MB.</p>
-            {errors.avatar && <p id="avatar-error" className="text-sm text-red-700">{errors.avatar.message}</p>}
+          <div className="min-w-0 flex-1">
+            <label className="stitch-photo-label" htmlFor="avatar">Profile photo</label>
+            <div className="stitch-photo-controls">
+              <span className="stitch-file-picker">
+                <span aria-hidden="true">Choose file</span>
+                <input
+                  id="avatar" type="file" accept="image/jpeg,image/png,image/webp"
+                  aria-invalid={Boolean(errors.avatar)}
+                  aria-describedby={errors.avatar ? 'avatar-help avatar-error' : 'avatar-help'}
+                  {...register('avatar', { validate: (files) => validateAvatar(files?.[0]) })}
+                />
+              </span>
+              <p id="avatar-help">JPG, PNG, or WebP up to 5 MB.</p>
+            </div>
+            {candidate && <p className="stitch-selected-file">{candidate.name}</p>}
+            {errors.avatar && <p id="avatar-error" role="alert" className="text-sm text-red-700">{errors.avatar.message}</p>}
           </div>
         </div>
         <Field
@@ -89,11 +96,13 @@ export default function Profile() {
           error={errors.phone?.message}
           registration={register('phone')}
         />
-        <dl className="space-y-1 text-sm">
-          <dt className="font-semibold text-slate-700">Email address</dt>
-          <dd className="break-words text-slate-600">{user.email}</dd>
-        </dl>
-        <button type="submit" className="button-primary" disabled={isSubmitting}>{isSubmitting ? 'Saving…' : 'Save profile'}</button>
+        <div>
+          <label htmlFor="profile-email">Email address</label>
+          <input id="profile-email" className="field" type="email" value={user.email} readOnly />
+        </div>
+        <div className="stitch-profile-submit">
+          <button type="submit" className="button-primary" disabled={isSubmitting}>{isSubmitting ? 'Saving…' : 'Save profile'}</button>
+        </div>
       </form>
     </section>
   );

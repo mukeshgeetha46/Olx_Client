@@ -9,7 +9,7 @@ export default function AdGallery({ images, title }) {
   const count = images.length;
 
   if (!count) {
-    return <div className="flex aspect-[4/3] items-center justify-center rounded-2xl border border-slate-200 bg-emerald-50 text-slate-600">No photos</div>;
+    return <div className="stitch-detail-gallery stitch-gallery-empty">No photos</div>;
   }
 
   function show(index) {
@@ -34,8 +34,8 @@ export default function AdGallery({ images, title }) {
   const showControls = count > 1;
 
   return (
-    <section className="min-w-0 space-y-3" aria-label="Ad photos" aria-roledescription={showControls ? 'carousel' : undefined}>
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-emerald-50">
+    <section className="stitch-detail-gallery" aria-label="Ad photos" aria-roledescription={showControls ? 'carousel' : undefined}>
+      <div className="stitch-gallery-viewport">
         <div
           ref={viewport} className="flex aspect-[4/3] snap-x snap-mandatory overflow-x-auto focus-visible:-outline-offset-2 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label="Photo slides" tabIndex={showControls ? 0 : undefined}
@@ -71,19 +71,17 @@ export default function AdGallery({ images, title }) {
           </>
         )}
       </div>
-      {showControls && (
-        <div role="group" aria-label="Choose a photo" className="flex flex-wrap gap-2">
+      <div role={showControls ? 'group' : undefined} aria-label={showControls ? 'Choose a photo' : undefined} className="stitch-gallery-thumbs">
           {images.map((image, index) => (
             <button
-              key={image.id} type="button" aria-label={`Show photo ${index + 1}`} aria-pressed={index === current}
-              className="h-12 w-12 overflow-hidden rounded-lg border-2 border-transparent bg-emerald-50 hover:border-emerald-500 aria-pressed:border-emerald-800 sm:h-16 sm:w-16"
+              key={image.id} type="button" aria-label={`Show photo ${index + 1}`} aria-pressed={index === current} disabled={!showControls}
+              className="stitch-gallery-thumb"
               onClick={() => show(index)}
             >
               <img src={mediaUrl(image.url)} alt="" className="h-full w-full object-cover" />
             </button>
           ))}
-        </div>
-      )}
+      </div>
     </section>
   );
 }

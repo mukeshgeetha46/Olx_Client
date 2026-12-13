@@ -17,23 +17,23 @@ function CategoryForm({ category, categories, pending, cancel, save }) {
   }
 
   return (
-    <form className="panel space-y-4" onSubmit={handleSubmit(submit)} noValidate>
-      <h3 className="font-semibold">{category ? 'Edit category' : 'Create category'}</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="admin-category-name" label="Name" maxLength={100} error={errors.name?.message} registration={register('name', {
+    <form className="admin-card admin-form" onSubmit={handleSubmit(submit)} noValidate>
+      <h2>{category ? 'Edit category' : 'Create category'}</h2>
+      <div className="admin-category-fields">
+        <Field id="admin-category-name" label="Name" placeholder="e.g. Smartwatches" maxLength={100} autoFocus={Boolean(category)} error={errors.name?.message} registration={register('name', {
           validate: (value) => Boolean(value.trim()) || 'Enter a category name.',
         })} />
-        <div className="space-y-1.5">
-          <label className="block text-sm font-semibold text-slate-700" htmlFor="admin-category-parent">Parent category</label>
+        <div className="admin-select">
+          <label htmlFor="admin-category-parent">Parent category</label>
           <select id="admin-category-parent" className="field" {...register('parentId')}>
             <option value="">Top-level category</option>
             {roots.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
           </select>
         </div>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <button className="button-primary" type="submit" disabled={pending}>{pending ? 'Saving…' : (category ? 'Save changes' : 'Create category')}</button>
-        {category && <button className="button-secondary" type="button" onClick={cancel} disabled={pending}>Cancel</button>}
+        <div className="admin-actions admin-category-actions">
+          <button className="button-primary" type="submit" disabled={pending}>{pending ? 'Saving…' : (category ? 'Save changes' : 'Create category')}</button>
+          {category && <button className="admin-action admin-user-action" type="button" onClick={cancel} disabled={pending}>Cancel</button>}
+        </div>
       </div>
     </form>
   );
@@ -63,18 +63,17 @@ export default function AdminCategories() {
   const names = new Map(categories.map(({ id, name }) => [id, name]));
 
   return (
-    <section className="space-y-4">
-      <h2 className="text-xl font-bold">Categories</h2>
+    <section className="admin-stack" aria-label="Categories">
       {result.data && <CategoryForm key={editing?.id ?? 'new'} category={editing} categories={categories} pending={pending} cancel={() => setEditing(null)} save={save} />}
       <AdminList result={result} empty="No categories yet." render={(category) => (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0 space-y-1">
-            <p className="break-words font-semibold">{category.name}</p>
-            <p className="break-words text-sm text-slate-600">{category.parentId ? names.get(category.parentId) : 'Top-level category'}</p>
+        <div className="admin-row">
+          <div className="admin-row-copy admin-category-copy">
+            <span className="admin-item-name">{category.name}</span>
+            {category.parentId ? <p>Parent: {names.get(category.parentId)}</p> : <p className="admin-category-root">Top-level category</p>}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="button-secondary" disabled={pending} onClick={() => setEditing(category)}>Edit</button>
-            <button type="button" className="px-2 py-2 text-sm font-semibold text-red-700 hover:underline disabled:opacity-60" disabled={pending} onClick={() => remove(category)}>Delete</button>
+          <div className="admin-actions">
+            <button type="button" className="admin-action" disabled={pending} onClick={() => setEditing(category)}>Edit</button>
+            <button type="button" className="admin-action is-text is-danger" disabled={pending} onClick={() => remove(category)}>Delete</button>
           </div>
         </div>
       )} />

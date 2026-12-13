@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { adminApi } from '../../api/admin.js';
+import { mediaUrl } from '../../api/http.js';
 import Field from '../../components/Field.jsx';
 import { useAdminMutation } from '../../hooks/useAdminMutation.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -15,32 +16,42 @@ export default function AdminUsers() {
   const result = useMarketplaceQuery(adminApi.users, query, revision);
 
   return (
-    <section className="space-y-4">
-      <h2 className="text-xl font-bold">Users</h2>
-      <form className="panel flex flex-col items-stretch gap-3 sm:flex-row sm:items-end" onSubmit={handleSubmit(({ q }) => setQuery(q.trim()))}>
-        <div className="min-w-0 flex-1">
-          <Field id="admin-user-search" label="Search by name or email" type="search" maxLength={320} registration={register('q')} />
+    <section className="admin-stack" aria-label="Users">
+      <form className="admin-card admin-form admin-user-search" onSubmit={handleSubmit(({ q }) => setQuery(q.trim()))}>
+        <div className="admin-search-field">
+          <Field id="admin-user-search" label="Search by name or email" type="search" placeholder="e.g. Karthi or karthi@example.com" maxLength={320} registration={register('q')} />
+          <span className="stitch-icon" aria-hidden="true">search</span>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="admin-actions">
           <button className="button-primary" type="submit">Search</button>
-          {query && <button className="button-secondary" type="button" onClick={() => { reset(); setQuery(''); }}>Clear</button>}
+          {query && <button className="admin-action admin-user-action" type="button" onClick={() => { reset(); setQuery(''); }}>Clear</button>}
         </div>
       </form>
       <AdminList result={result} empty="No users match this search." render={(account) => (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0 space-y-1">
-            <p className="break-words font-semibold">{account.name}</p>
-            <p className="break-all text-sm text-slate-600">{account.email}</p>
-            <p className="text-sm text-slate-600">{account.role === 'admin' ? 'Admin' : 'User'} · {account.isBlocked ? 'Blocked' : 'Active'}</p>
+        <div className="admin-row">
+          <div className="admin-user">
+            <span className="admin-avatar" aria-hidden="true">
+              {account.avatarUrl ? <img src={mediaUrl(account.avatarUrl)} alt="" /> : Array.from(account.name).slice(0, 2).join('').toUpperCase()}
+            </span>
+            <div className="admin-row-copy">
+              <div className="admin-row-title">
+                <span className="admin-item-name">{account.name}</span>
+                {account.role === 'admin' && <span className="admin-badge is-admin">Admin</span>}
+                {(account.role !== 'admin' || account.isBlocked) && (
+                  <span className={`admin-badge ${account.isBlocked ? 'is-rejected' : 'is-active'}`}>{account.isBlocked ? 'Blocked' : 'Active'}</span>
+                )}
+              </div>
+              <p>{account.email} · {account.role === 'admin' ? (account.isBlocked ? 'Blocked' : 'Active') : 'User'}</p>
+            </div>
           </div>
           {account.id !== user.id ? (
             <button
-              type="button" className="button-secondary" disabled={pending}
+              type="button" className={`admin-action admin-user-action${account.isBlocked ? '' : ' is-danger'}`} disabled={pending}
               onClick={() => run(() => adminApi.blockUser(account.id, !account.isBlocked), account.isBlocked ? 'User unblocked.' : 'User blocked.')}
             >
               {account.isBlocked ? 'Unblock' : 'Block'}
             </button>
-          ) : <p className="text-sm text-slate-600">Your account</p>}
+          ) : <p className="admin-account-note">Your account</p>}
         </div>
       )} />
     </section>

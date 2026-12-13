@@ -1,16 +1,34 @@
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { apiErrorMessage } from '../api/http.js';
-import Field from '../components/Field.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
+import './auth.css';
+
+function AuthField({ id, label, icon, action, accessory, registration, error, ...input }) {
+  return (
+    <div className="stitch-auth-field">
+      <div className="stitch-auth-label"><label htmlFor={id}>{label}</label>{action}</div>
+      <div className={`stitch-auth-input${icon ? ' has-icon' : ''}${accessory ? ' has-accessory' : ''}`}>
+        {icon && <span className="stitch-icon" aria-hidden="true">{icon}</span>}
+        <input id={id} className="field" aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined} {...input} {...registration} />
+        {accessory}
+      </div>
+      {error && <p className="text-sm text-red-700" id={`${id}-error`}>{error}</p>}
+    </div>
+  );
+}
 
 export default function AuthPage({ registering = false }) {
   const { user, loading, authenticate } = useAuth();
   const showToast = useToast();
   const location = useLocation();
+  const help = useRef(null);
+  const [showPassword, setShowPassword] = useState(false);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
-  const title = registering ? 'Create an account' : 'Sign in';
+  const heading = registering ? 'Create your account' : 'Welcome back';
+  const submitLabel = registering ? 'Create account' : 'Sign in';
 
   async function submit(fields) {
     try {
@@ -24,23 +42,30 @@ export default function AuthPage({ registering = false }) {
   if (user) return <Navigate to={location.state?.from ?? '/profile'} replace />;
 
   return (
-    <section className="panel auth-panel mx-auto max-w-md">
-      <h1 className="page-heading">{title}</h1>
-      <form className="mt-6 space-y-5" onSubmit={handleSubmit(submit)} noValidate>
+    <section className="stitch-auth" aria-labelledby="auth-heading">
+      <header>
+        <Link className="brand" to="/"><span className="brand-mark" aria-hidden="true"><span className="stitch-icon">north_east</span></span>QuickSell</Link>
+        <h1 id="auth-heading">{heading}</h1>
+        <p>{registering ? 'Join neighbors buying and selling locally with zero listing fees.' : 'Sign in to manage your ads, favorites, and seller chats.'}</p>
+      </header>
+      <form className="stitch-auth-card" onSubmit={handleSubmit(submit)} noValidate>
         {registering && (
-          <Field
+          <AuthField
             id="name"
-            label="Name"
+            label="Full name"
+            placeholder="Enter your full name"
             autoComplete="name"
             maxLength={100}
             error={errors.name?.message}
             registration={register('name', { validate: (value) => Boolean(value.trim()) || 'Enter your name.' })}
           />
         )}
-        <Field
+        <AuthField
           id="email"
           label="Email address"
           type="email"
+          icon="mail"
+          placeholder="you@example.com"
           autoComplete="email"
           error={errors.email?.message}
           registration={register('email', {
@@ -48,10 +73,16 @@ export default function AuthPage({ registering = false }) {
             pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Enter a valid email address.' },
           })}
         />
-        <Field
+        {registering && <AuthField id="signup-phone" label="Phone number" type="tel" autoComplete="tel" placeholder="Enter your phone number" maxLength={32} error={errors.phone?.message}
+          registration={register('phone', { maxLength: { value: 32, message: 'Use 32 characters or fewer for your phone number.' } })} />}
+        <AuthField
           id="password"
           label="Password"
-          type="password"
+          type={showPassword ? 'text' : 'password'}
+          icon="lock"
+          placeholder={registering ? 'At least 8 characters' : 'Enter your password'}
+          action={!registering && <button className="stitch-auth-link" type="button" onClick={() => help.current.showModal()}>Forgot password?</button>}
+          accessory={<button className="stitch-password-toggle" type="button" aria-controls="password" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword((visible) => !visible)}><span className="stitch-icon" aria-hidden="true">{showPassword ? 'visibility_off' : 'visibility'}</span></button>}
           autoComplete={registering ? 'new-password' : 'current-password'}
           error={errors.password?.message}
           registration={register('password', {
@@ -61,15 +92,20 @@ export default function AuthPage({ registering = false }) {
           })}
         />
         <button className="button-primary w-full justify-center" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? (registering ? 'Creating account…' : 'Signing in…') : title}
+          {isSubmitting ? (registering ? 'Creating account…' : 'Signing in…') : submitLabel}
         </button>
       </form>
-      <p className="mt-6 text-sm text-slate-600">
+      <p className="stitch-auth-switch">
         {registering ? 'Already have an account? ' : 'New to QuickSell? '}
-        <Link className="text-link" to={registering ? '/login' : '/register'} state={location.state}>
-          {registering ? 'Sign in' : 'Register'}
+        <Link className="stitch-auth-link" to={registering ? '/login' : '/register'} state={location.state}>
+          {registering ? 'Sign in' : 'Create an account'}
         </Link>
       </p>
+      {!registering && <dialog ref={help} className="stitch-auth-dialog" aria-labelledby="reset-heading">
+        <h2 id="reset-heading">Forgot password?</h2>
+        <p>Password reset is currently unavailable on QuickSell.</p>
+        <form method="dialog"><button className="button-primary">Back to sign in</button></form>
+      </dialog>}
     </section>
   );
 }

@@ -3,14 +3,18 @@ import { Link, useNavigate } from 'react-router-dom';
 import { marketplace } from '../api/marketplace.js';
 import AdGrid from '../components/AdGrid.jsx';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
+import heroImage from '../assets/stitch-home-hero.jpg';
+import './home.css';
 
-function categoryIcon(name) {
-  if (/vehicle|cars|bikes/i.test(name)) return 'vehicle';
-  if (/electronic|phone|tech/i.test(name)) return 'device';
-  if (/home|furniture/i.test(name)) return 'home';
-  if (/sports|hobb/i.test(name)) return 'sport';
-  return 'grid';
-}
+const categoriesToShow = [
+  { label: 'Mobile', icon: 'smartphone', names: /^(mobile phones?|mobiles?|phones?)$/i, search: 'phone' },
+  { label: 'Cameras', icon: 'photo_camera', names: /^cameras?$/i, search: 'camera' },
+  { label: 'Audio', icon: 'headphones', names: /^(audio|headphones)$/i, search: 'headphones' },
+  { label: 'Furniture', icon: 'chair', names: /^furniture$/i, search: 'furniture' },
+  { label: 'Accessories', icon: 'keyboard', names: /^accessories$/i, search: 'accessories' },
+];
+const trending = ['Galaxy S26', 'Mirrorless Camera', 'Teak Chair'];
+const searchLink = (q) => `/ads?${new URLSearchParams({ q })}`;
 
 export default function Home() {
   const navigate = useNavigate();
@@ -20,50 +24,53 @@ export default function Home() {
 
   function search({ q }) {
     const query = q.trim();
-    navigate(query ? `/ads?${new URLSearchParams({ q: query })}` : '/ads');
+    navigate(query ? searchLink(query) : '/ads');
   }
 
   return (
     <div className="home-layout">
       <section className="market-hero" aria-labelledby="hero-heading">
         <div className="hero-copy">
-          <h1 id="hero-heading">Find something <em>worth keeping.</em></h1>
-          <p>Shop secondhand and sell what you no longer need.</p>
+          <div className="stitch-intro">
+            <span className="stitch-badge">Verified local marketplace · Chennai &amp; beyond</span>
+            <h1 id="hero-heading">Find something worth keeping.</h1>
+            <p>Shop secondhand tech, cameras, and home pieces from real neighbors—or turn what you no longer need into cash in minutes.</p>
+          </div>
           <form role="search" className="hero-search" onSubmit={handleSubmit(search)}>
-            <span className="search-icon" aria-hidden="true" />
-            <input aria-label="Search ads" type="search" placeholder="Try ‘camera’ or ‘chair’" maxLength={150} {...register('q')} />
+            <div className="stitch-search-input">
+              <span className="stitch-icon" aria-hidden="true">search</span>
+              <input aria-label="Search ads" type="search" placeholder="Try 'Galaxy S26', 'camera', or 'chair'" maxLength={150} {...register('q')} />
+            </div>
             <button type="submit" className="button-primary">Search</button>
           </form>
-          <Link className="hero-browse" to="/ads">Browse all ads <span aria-hidden="true">↗</span></Link>
+          <div className="stitch-trending">
+            <span>Trending:</span>
+            {trending.map((term) => <Link className="stitch-chip" key={term} to={searchLink(term)}>{term}</Link>)}
+            <Link className="stitch-link" to="/ads">Browse all ads <span className="stitch-icon" aria-hidden="true">arrow_outward</span></Link>
+          </div>
         </div>
-        <div className="hero-art" aria-hidden="true" />
+        <div className="hero-art"><img src={heroImage} alt="Secondhand camera, headphones, wooden chair, and books" fetchPriority="high" /></div>
       </section>
 
       <section aria-labelledby="categories-heading">
         <div className="section-heading">
           <h2 id="categories-heading">Shop by category</h2>
-          <Link className="text-link" to="/ads">All categories <span aria-hidden="true">↗</span></Link>
+          <Link className="stitch-link" to="/ads">All categories <span className="stitch-icon" aria-hidden="true">arrow_outward</span></Link>
         </div>
-        {categories.loading && <p role="status" className="text-sm text-slate-600">Loading categories…</p>}
-        {categories.data?.length > 0 && (
-          <nav aria-label="Categories" className="category-grid">
-            {categories.data.filter(({ parentId }) => parentId === null).map(({ id, name }) => (
-              <Link key={id} to={`/ads?categoryId=${id}`} className="category-card">
-                <span className={`category-icon category-icon-${categoryIcon(name)}`} aria-hidden="true"><i /></span>
-                <span>{name}</span>
-                <span className="category-arrow" aria-hidden="true">↗</span>
-              </Link>
-            ))}
-          </nav>
-        )}
+        <nav aria-label="Categories" className="category-grid">
+          {categoriesToShow.map(({ label, icon, names, search }) => {
+            const category = categories.data?.find(({ name }) => names.test(name));
+            return <Link key={label} to={category ? `/ads?categoryId=${category.id}` : searchLink(search)} className="stitch-chip"><span className="stitch-icon" aria-hidden="true">{icon}</span>{label}</Link>;
+          })}
+        </nav>
       </section>
 
       <section aria-labelledby="latest-heading">
         <div className="section-heading">
-          <h2 id="latest-heading">Latest ads</h2>
-          <Link className="text-link" to="/ads">View all <span aria-hidden="true">↗</span></Link>
+          <div className="stitch-listing-heading"><h2 id="latest-heading">Latest ads</h2>{latest.data && <span>{latest.data.total} active {latest.data.total === 1 ? 'listing' : 'listings'}</span>}</div>
+          <Link className="stitch-link" to="/ads">View all <span className="stitch-icon" aria-hidden="true">arrow_outward</span></Link>
         </div>
-        <AdGrid result={latest} emptyMessage="There are no active ads yet." />
+        <AdGrid result={latest} emptyMessage="There are no active ads yet." stitch />
       </section>
     </div>
   );

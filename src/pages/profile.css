@@ -1,0 +1,26 @@
+.stitch-profile { width: 100%; max-width: 624px; margin-inline: auto; }
+.stitch-profile h1 { font: 700 32px/38px 'Bricolage Grotesque', sans-serif; letter-spacing: -.25px; }
+.stitch-profile > header p { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 20px; }
+.stitch-profile-card { display: grid; gap: 24px; margin-top: 24px; padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 1px 2px #191c1e0a; }
+.stitch-profile-photo { display: flex; align-items: center; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.stitch-profile-avatar { display: grid; place-items: center; width: 80px; height: 80px; flex: none; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--inset); color: var(--primary); font-size: 24px; font-weight: 600; }
+.stitch-profile-card label { display: block; margin-bottom: 4px; color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 600; }
+.stitch-profile-card .stitch-photo-label { font-size: 16px; line-height: 22px; }
+.stitch-photo-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.stitch-photo-controls p, .stitch-selected-file { color: var(--muted); font-size: 12px; line-height: 18px; }
+.stitch-selected-file { margin-top: 4px; overflow-wrap: anywhere; }
+.stitch-file-picker { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 4px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); font-size: 12px; font-weight: 600; }
+.stitch-file-picker:hover { border-color: var(--primary); }
+.stitch-file-picker:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.stitch-file-picker input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+.stitch-profile-card .field { margin-top: 0; min-height: 40px; padding: 8px 16px; border-color: var(--line); border-radius: 8px; font-size: 14px; line-height: 20px; }
+.stitch-profile-card .field[aria-invalid='true'] { border-color: #ba1a1a; }
+.stitch-profile-card .field[readonly] { color: var(--muted); background: var(--inset); }
+.stitch-profile-submit { display: flex; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line); }
+.stitch-profile-submit .button-primary { min-width: 142px; }
+
+@media (max-width: 480px) {
+  .stitch-profile-card { padding: 20px; }
+  .stitch-profile-photo { gap: 14px; }
+  .stitch-profile-avatar { width: 64px; height: 64px; }
+}

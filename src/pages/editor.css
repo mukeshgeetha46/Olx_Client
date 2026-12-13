@@ -1,0 +1,140 @@
+.stitch-editor {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.stitch-editor h1 {
+  font: 700 32px/38px 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -.25px;
+}
+
+.stitch-editor > header { margin-bottom: 24px; }
+.stitch-editor > header p { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 20px; }
+
+.stitch-editor-card {
+  display: grid;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 1px 2px #191c1e0a;
+}
+
+.stitch-editor-card label,
+.stitch-editor-photo-heading h2 {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.stitch-editor-card .space-y-1\.5 > .field { margin-top: 4px; }
+
+.stitch-editor-card .field {
+  display: block;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-color: var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.stitch-editor-card .field:focus { border-color: var(--primary); }
+.stitch-editor-card .field[aria-invalid='true'] { border-color: #ba1a1a; }
+.stitch-editor-card .field::placeholder { color: var(--muted); opacity: 1; }
+.stitch-editor-card textarea.field { min-height: 98px; }
+.stitch-editor-price-category { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stitch-editor-category { position: relative; }
+.stitch-editor-category select.field { appearance: none; padding-right: 32px; }
+.stitch-editor-category::after {
+  content: '';
+  position: absolute;
+  top: 35px;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border: solid #747686;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.stitch-editor-photos { min-width: 0; }
+
+.stitch-editor-photo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+
+.stitch-editor-photo-heading p { color: var(--muted); font-size: 12px; line-height: 16px; }
+.stitch-editor-upload p { color: var(--muted); font-size: 12px; line-height: 18px; }
+
+.stitch-editor-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 24px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--inset);
+  text-align: center;
+}
+
+.stitch-editor-camera {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--primary);
+}
+
+.stitch-editor-camera .stitch-icon { font-size: 22px; }
+
+.stitch-editor-picker {
+  width: min(100%, 316px);
+  min-height: 40px;
+  padding: 8px 16px;
+  margin-bottom: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stitch-editor-picker:hover:enabled { border-color: var(--primary); }
+.stitch-editor-picker:disabled { opacity: .55; cursor: not-allowed; }
+
+.stitch-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.stitch-editor-actions .button-primary { min-width: 133px; }
+.stitch-editor-cancel { padding: 10px 16px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.stitch-editor-cancel:hover { color: var(--primary); }
+
+@media (max-width: 480px) {
+  .stitch-editor-card { padding: 20px; }
+  .stitch-editor-price-category { grid-template-columns: minmax(0, 1fr); }
+  .stitch-editor-actions { gap: 8px; }
+}

@@ -1,0 +1,52 @@
+.stitch-chats { display: grid; gap: 24px; }
+.stitch-chat-page-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.stitch-chat-page-heading h1 { font: 700 32px/38px 'Bricolage Grotesque', sans-serif; letter-spacing: -.25px; }
+.stitch-chat-page-heading p { color: var(--muted); font-size: 12px; }
+.stitch-chat-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); height: 560px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 1px 2px #191c1e0a; }
+.stitch-chat-sidebar { min-width: 0; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+.stitch-chat-sidebar > h2 { padding: 20px 16px; border-bottom: 1px solid var(--line); background: var(--inset); color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 600; }
+.stitch-chat-list { min-height: 0; overflow-y: auto; }
+.stitch-chat-list li + li { border-top: 1px solid var(--line); }
+.stitch-chat-row { display: flex; align-items: flex-start; gap: 16px; min-height: 76px; padding: 16px; }
+.stitch-chat-row:hover { background: var(--inset); }
+.stitch-chat-row[aria-current] { background: #ebecf8; }
+.stitch-chat-row:focus-visible { outline-offset: -2px; }
+.stitch-chat-avatar { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--primary); color: white; font-size: 12px; font-weight: 700; }
+.stitch-chat-avatar-1 { background: #4a558f; }
+.stitch-chat-avatar-2 { background: #792c0a; }
+.stitch-chat-row-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.stitch-chat-row-copy p, .stitch-chat-peer h2 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.stitch-chat-row-copy span, .stitch-chat-row time { color: var(--muted); font-size: 12px; line-height: 18px; }
+.stitch-chat-row[aria-current] .stitch-chat-row-copy span { color: var(--primary); }
+.stitch-chat-row time { flex: none; white-space: nowrap; }
+.stitch-chat-thread { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.stitch-chat-thread-header { display: grid; gap: 8px; padding: 16px; border-bottom: 1px solid var(--line); }
+.stitch-chat-peer { display: flex; align-items: center; gap: 16px; }
+.stitch-chat-peer-copy { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.stitch-chat-peer-copy p { color: var(--primary); font-size: 12px; line-height: 16px; font-weight: 600; }
+.stitch-chat-view { flex: none; padding: 4px 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 600; }
+.stitch-chat-view:hover { border-color: var(--primary); color: var(--primary); }
+.stitch-chat-back { display: none; }
+.stitch-chat-idle { padding: 24px; background: var(--inset); color: var(--muted); font-size: 14px; }
+.stitch-message-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; background: var(--inset); }
+.stitch-message-list { display: flex; flex-direction: column; gap: 16px; }
+.stitch-message { align-self: flex-start; max-width: min(90%, 36rem); min-width: 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.stitch-message-own { align-self: flex-end; border-color: var(--primary); background: var(--primary); color: white; }
+.stitch-message-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }
+.stitch-message-meta { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 16px; }
+.stitch-message-own .stitch-message-meta { color: #e1e6ff; }
+.stitch-chat-composer { display: grid; gap: 6px; padding: 16px; border-top: 1px solid var(--line); }
+.stitch-composer-row { display: flex; align-items: flex-start; gap: 8px; }
+.stitch-composer-row .field { flex: 1; min-width: 0; min-height: 40px; max-height: 7rem; resize: vertical; padding: 9px 16px; background: var(--inset); border-color: var(--line); border-radius: 8px; font-size: 14px; line-height: 20px; }
+.stitch-composer-row .field[aria-invalid='true'] { border-color: #b91c1c; }
+
+@media (max-width: 767px) {
+  .stitch-chat-workspace { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 300px; }
+  .stitch-chat-workspace:not(.stitch-chat-open) :is(.stitch-chat-thread, .stitch-chat-idle), .stitch-chat-open .stitch-chat-sidebar { display: none; }
+  .stitch-chat-sidebar { border-right: 0; }
+  .stitch-chat-list { max-height: 560px; }
+  .stitch-chat-open { height: clamp(420px, calc(100dvh - 160px), 680px); }
+  .stitch-chat-back { display: inline-flex; }
+  .stitch-chat-peer { gap: 10px; }
+  .stitch-message-scroll { padding: 16px; }
+}

@@ -1,11 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { chatApi } from '../api/chat.js';
 import { apiErrorMessage } from '../api/http.js';
 import ChatThread from '../components/ChatThread.jsx';
+import ChatAvatar from '../components/ChatAvatar.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useChatSocket } from '../hooks/useChatSocket.js';
 import { useToast } from '../hooks/useToast.js';
+import './chat.css';
+
+const clock = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
+const calendar = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
+
+function activityLabel(timestamp) {
+  const date = new Date(timestamp);
+  const today = new Date();
+  if (date.toDateString() === today.toDateString()) return clock.format(date).toUpperCase();
+  today.setDate(today.getDate() - 1);
+  return date.toDateString() === today.toDateString() ? 'Yesterday' : calendar.format(date);
+}
 
 export default function Chat() {
   const { id } = useParams();
@@ -13,7 +26,9 @@ export default function Chat() {
   const { socket, connected, status } = useChatSocket();
   const showToast = useToast();
   const [conversations, setConversations] = useState(null);
+  const [firstConversation, setFirstConversation] = useState(null);
   const [error, setError] = useState('');
+  const selectedId = id ?? firstConversation;
 
   useEffect(() => {
     let current;
@@ -25,6 +40,7 @@ export default function Chat() {
       chatApi.list(request.signal).then((data) => {
         if (request.signal.aborted) return;
         setConversations(data);
+        setFirstConversation((selected) => data.some((conversation) => conversation.id === selected) ? selected : (data[0]?.id ?? null));
         setError('');
       }).catch((failure) => {
         if (request.signal.aborted) return;
@@ -45,37 +61,36 @@ export default function Chat() {
   }, [socket, showToast]);
 
   return (
-    <div className="space-y-5">
-      <h1 className="page-heading">Chats</h1>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start">
-        <section className={`min-w-0 rounded-xl border border-slate-200 bg-white ${id ? 'hidden lg:block' : ''}`} aria-label="Conversations">
+    <div className="stitch-chats">
+      <header className="stitch-chat-page-heading"><h1>Chats</h1>{conversations && <p>{conversations.length} {conversations.length === 1 ? 'conversation' : 'conversations'}</p>}</header>
+      <div className={`stitch-chat-workspace${id ? ' stitch-chat-open' : ''}`}>
+        <section className="stitch-chat-sidebar" aria-labelledby="chat-sidebar-heading">
+          <h2 id="chat-sidebar-heading">Recent inquiries</h2>
           {error && <p className="p-4 text-sm text-slate-700">{error}</p>}
           {!conversations && !error && <p role="status" className="p-4 text-sm text-slate-600">Loading conversations…</p>}
           {conversations?.length === 0 && (
             <div className="space-y-2 p-4">
               <p className="text-sm text-slate-600">No conversations yet.</p>
-              <Link className="text-link text-sm" to="/ads">Browse ads</Link>
+              <Link className="stitch-link" to="/ads">Browse ads</Link>
             </div>
           )}
           {Boolean(conversations?.length) && (
-            <ul className="max-h-[36rem] divide-y divide-slate-200 overflow-y-auto">
+            <ul className="stitch-chat-list">
               {conversations.map((conversation) => (
                 <li key={conversation.id}>
-                  <NavLink
-                    className="block space-y-1 p-4 focus-visible:-outline-offset-2 hover:bg-slate-50 aria-[current=page]:bg-emerald-50"
-                    to={`/chat/${conversation.id}`}
-                  >
-                    <p className="break-words font-semibold">{conversation.peer.name}</p>
-                    <p className="line-clamp-2 break-words text-sm text-slate-600">{conversation.ad.title}</p>
-                  </NavLink>
+                  <Link className="stitch-chat-row" to={`/chat/${conversation.id}`} aria-current={Number(selectedId) === conversation.id ? 'true' : undefined}>
+                    <ChatAvatar peer={conversation.peer} />
+                    <div className="stitch-chat-row-copy"><p>{conversation.peer.name}</p><span>{conversation.ad.title}</span></div>
+                    <time dateTime={conversation.updatedAt}>{activityLabel(conversation.updatedAt)}</time>
+                  </Link>
                 </li>
               ))}
             </ul>
           )}
         </section>
 
-        {id ? <ChatThread key={id} id={id} userId={user.id} socket={socket} connected={connected} status={status} /> : (
-          <div className="panel hidden text-slate-600 lg:block">Select a conversation to view messages.</div>
+        {selectedId ? <ChatThread key={selectedId} id={selectedId} userId={user.id} socket={socket} connected={connected} status={status} /> : (
+          <div className="stitch-chat-idle">Select a conversation to view messages.</div>
         )}
       </div>
     </div>
