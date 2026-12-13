@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { apiErrorMessage } from '../api/http.js';
 import { marketplace } from '../api/marketplace.js';
 import AdGrid from '../components/AdGrid.jsx';
+import MarkSoldDialog from '../components/MarkSoldDialog.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import { useToast } from '../hooks/useToast.js';
@@ -15,6 +16,7 @@ function SavedAds({ favorites = false }) {
   const { t } = useLanguage();
   const [revision, setRevision] = useState(0);
   const [pending, setPending] = useState(null);
+  const [saleAd, setSaleAd] = useState(null);
   const [status, setStatus] = useState('active');
   const showToast = useToast();
   const result = useMarketplaceQuery(favorites ? marketplace.favorites : marketplace.mine, revision);
@@ -40,6 +42,13 @@ function SavedAds({ favorites = false }) {
     void update(ad.id, marketplace.delete, 'Ad deleted.');
   }
 
+  function saleSaved() {
+    setSaleAd(null);
+    setStatus('sold');
+    setRevision((previous) => previous + 1);
+    showToast({ kind: 'success', message: t('Ad marked as sold.') });
+  }
+
   function imageOverlay(ad) {
     if (favorites) {
       return (
@@ -58,7 +67,7 @@ function SavedAds({ favorites = false }) {
         <div className="managed-controls">
           <Link className="managed-control" to={`/ads/${ad.id}/edit`}>{t('Edit')}</Link>
           {ad.status === 'active' && (
-            <button type="button" className="managed-control" disabled={pending !== null} onClick={() => update(ad.id, marketplace.markSold, 'Ad marked as sold.')}>{t('Mark as sold')}</button>
+            <button type="button" className="managed-control" disabled={pending !== null} onClick={() => setSaleAd(ad)}>{t('Mark as sold')}</button>
           )}
           <button type="button" className="managed-delete" disabled={pending !== null} onClick={() => deleteAd(ad)}>{t('Delete')}</button>
         </div>
@@ -85,6 +94,7 @@ function SavedAds({ favorites = false }) {
       </div>
       <AdGrid result={visible} actions={favorites ? undefined : actions} imageOverlay={imageOverlay} stitch managed={!favorites}
         emptyMessage={t(favorites ? 'You have no active favorites.' : ads.length ? 'You have no ads with status: {status}.' : 'You haven’t posted any ads yet.', { status: t(statusLabels[status]) })} />
+      {saleAd && <MarkSoldDialog ad={saleAd} onClose={() => setSaleAd(null)} onSold={saleSaved} />}
     </section>
   );
 }

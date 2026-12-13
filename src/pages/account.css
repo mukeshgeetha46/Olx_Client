@@ -40,6 +40,10 @@
 .account-cart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 14px; }
 .account-cart-remove { font-weight: 600; }
 .account-cart-remove:hover { text-decoration: underline; }
+.account-purchases { display: grid; gap: 12px; margin-top: 32px; }
+.account-purchases h2 { font: 600 24px/1.3 'Bricolage Grotesque', sans-serif; }
+.account-purchases h3 { font-weight: 600; }
+.account-purchases > p { color: var(--muted); font-size: 14px; }
 .stitch-cart-action { margin-top: 16px; }
 .stitch-detail .stitch-cart-action { border-color: var(--line); border-radius: 8px; color: var(--primary); }
 .stitch-detail .stitch-cart-action:hover { border-color: var(--primary); }

@@ -42,22 +42,46 @@ function CartItem({ item, remove }) {
 
 export default function Cart() {
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { items, remove } = useCart(user.id);
+  const purchases = useMarketplaceQuery(marketplace.purchases, user.id);
+  const purchaseItems = purchases.data ?? [];
+  const purchasedAdIds = new Set(purchaseItems.map(({ adId }) => adId));
+  const savedItems = items.filter(({ id }) => !purchasedAdIds.has(id));
+  const saleDate = new Intl.DateTimeFormat(language === 'en' ? 'en-IN' : language, { dateStyle: 'medium', timeZone: 'Asia/Kolkata' });
 
   return (
     <section className="account-page">
       <AccountHeading title={t('Cart')} />
       <p className="account-description">{t('Listings you plan to ask sellers about.')}</p>
-      {items.length ? (
+      {savedItems.length ? (
         <ul className="account-card account-cart">
-          {items.map((item) => <CartItem key={item.id} item={item} remove={remove} />)}
+          {savedItems.map((item) => <CartItem key={item.id} item={item} remove={remove} />)}
         </ul>
       ) : (
         <div className="account-card account-empty">
-          <p>{t('Your cart is empty.')}</p><Link className="button-primary" to="/ads">{t('Browse ads')}</Link>
+          <p>{t(purchaseItems.length ? 'You have no saved listings.' : 'Your cart is empty.')}</p><Link className="button-primary" to="/ads">{t('Browse ads')}</Link>
         </div>
       )}
+      <section className="account-purchases" aria-labelledby="purchases-heading">
+        <h2 id="purchases-heading">{t('Purchased')}</h2>
+        {purchases.loading && <p className="account-card" role="status">{t('Loading purchases…')}</p>}
+        {purchases.error && <p className="account-card" role="alert">{purchases.error}</p>}
+        {purchases.data && (purchaseItems.length ? (
+          <ul className="account-card account-cart">
+            {purchaseItems.map(({ id, adId, adTitle, listedPrice, location, createdAt }) => (
+              <li className="account-cart-row" key={id}>
+                <div>
+                  <h3>{adTitle}</h3>
+                  <p>{t('Listed at {price}', { price: formatRupees(listedPrice) })} · {location}</p>
+                  <p>{t('Marked sold on {date}', { date: saleDate.format(new Date(createdAt)) })}</p>
+                </div>
+                {adId && <Link className="stitch-link" to={`/ads/${adId}`}>{t('View ad')}</Link>}
+              </li>
+            ))}
+          </ul>
+        ) : <p className="account-card">{t('No purchases have been recorded yet.')}</p>)}
+      </section>
     </section>
   );
 }
