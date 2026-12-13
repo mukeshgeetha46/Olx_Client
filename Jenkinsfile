@@ -3,6 +3,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = 'ghcr.io/mukeshgeetha46/olx-client'
+        VITE_API_URL = 'https://30081-agq3wmlxjknaupwlvz7a3rzqk4.instabox.tech/api'
     }
 
     stages {
@@ -16,10 +17,14 @@ pipeline {
 
         // 2. Build Docker image
         stage('Build Docker Image') {
-            steps {
-                sh 'docker build -t olx-client:${BUILD_NUMBER} .'
+           steps {
+             sh '''
+            docker build \
+                --build-arg VITE_API_URL="$VITE_API_URL" \
+                -t olx-client:${BUILD_NUMBER} .
+              '''
             }
-        }
+         }
 
         // 3. Push Docker image to GitHub Container Registry
         stage('Push to GHCR') {
