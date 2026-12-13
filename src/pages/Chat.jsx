@@ -4,6 +4,7 @@ import { chatApi } from '../api/chat.js';
 import { apiErrorMessage } from '../api/http.js';
 import ChatThread from '../components/ChatThread.jsx';
 import ChatAvatar from '../components/ChatAvatar.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useChatSocket } from '../hooks/useChatSocket.js';
 import { useToast } from '../hooks/useToast.js';
@@ -23,6 +24,7 @@ function activityLabel(timestamp) {
 export default function Chat() {
   const { id } = useParams();
   const { user } = useAuth();
+  const { t } = useLanguage();
   const { socket, connected, status } = useChatSocket();
   const showToast = useToast();
   const [conversations, setConversations] = useState(null);
@@ -62,16 +64,16 @@ export default function Chat() {
 
   return (
     <div className="stitch-chats">
-      <header className="stitch-chat-page-heading"><h1>Chats</h1>{conversations && <p>{conversations.length} {conversations.length === 1 ? 'conversation' : 'conversations'}</p>}</header>
+      <header className="stitch-chat-page-heading"><h1>{t('Chats')}</h1>{conversations && <p>{t(conversations.length === 1 ? '{count} conversation' : '{count} conversations', { count: conversations.length })}</p>}</header>
       <div className={`stitch-chat-workspace${id ? ' stitch-chat-open' : ''}`}>
         <section className="stitch-chat-sidebar" aria-labelledby="chat-sidebar-heading">
-          <h2 id="chat-sidebar-heading">Recent inquiries</h2>
+          <h2 id="chat-sidebar-heading">{t('Recent inquiries')}</h2>
           {error && <p className="p-4 text-sm text-slate-700">{error}</p>}
-          {!conversations && !error && <p role="status" className="p-4 text-sm text-slate-600">Loading conversations…</p>}
+          {!conversations && !error && <p role="status" className="p-4 text-sm text-slate-600">{t('Loading conversations…')}</p>}
           {conversations?.length === 0 && (
             <div className="space-y-2 p-4">
-              <p className="text-sm text-slate-600">No conversations yet.</p>
-              <Link className="stitch-link" to="/ads">Browse ads</Link>
+              <p className="text-sm text-slate-600">{t('No conversations yet.')}</p>
+              <Link className="stitch-link" to="/ads">{t('Browse ads')}</Link>
             </div>
           )}
           {Boolean(conversations?.length) && (
@@ -81,7 +83,7 @@ export default function Chat() {
                   <Link className="stitch-chat-row" to={`/chat/${conversation.id}`} aria-current={Number(selectedId) === conversation.id ? 'true' : undefined}>
                     <ChatAvatar peer={conversation.peer} />
                     <div className="stitch-chat-row-copy"><p>{conversation.peer.name}</p><span>{conversation.ad.title}</span></div>
-                    <time dateTime={conversation.updatedAt}>{activityLabel(conversation.updatedAt)}</time>
+                    <time dateTime={conversation.updatedAt}>{t(activityLabel(conversation.updatedAt))}</time>
                   </Link>
                 </li>
               ))}
@@ -90,7 +92,7 @@ export default function Chat() {
         </section>
 
         {selectedId ? <ChatThread key={selectedId} id={selectedId} userId={user.id} socket={socket} connected={connected} status={status} /> : (
-          <div className="stitch-chat-idle">Select a conversation to view messages.</div>
+          <div className="stitch-chat-idle">{t('Select a conversation to view messages.')}</div>
         )}
       </div>
     </div>

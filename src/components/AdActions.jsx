@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useLocation } from 'react-router-dom';
 import { apiErrorMessage } from '../api/http.js';
 import { marketplace } from '../api/marketplace.js';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import { useToast } from '../hooks/useToast.js';
 
@@ -43,6 +44,7 @@ export function FavoriteButton({ id }) {
 }
 
 function ReportForm({ id }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const showToast = useToast();
@@ -59,12 +61,12 @@ function ReportForm({ id }) {
     }
   }
 
-  if (sent) return <p role="status" className="text-sm text-slate-600">Report submitted</p>;
-  if (!open) return <button type="button" className="text-link text-sm" onClick={() => setOpen(true)}>Report ad</button>;
+  if (sent) return <p role="status" className="text-sm text-slate-600">{t('Report submitted')}</p>;
+  if (!open) return <button type="button" className="text-link text-sm" onClick={() => setOpen(true)}>{t('Report ad')}</button>;
 
   return (
     <form onSubmit={handleSubmit(submit)} className="w-full space-y-3 rounded-lg border border-slate-200 p-3" noValidate>
-      <label className="block text-sm font-semibold" htmlFor="report-reason">Reason for reporting</label>
+      <label className="block text-sm font-semibold" htmlFor="report-reason">{t('Reason for reporting')}</label>
       <textarea
         id="report-reason" rows={3} maxLength={500} className="field" aria-invalid={Boolean(errors.reason)}
         aria-describedby={errors.reason ? 'report-reason-error' : undefined}
@@ -72,8 +74,8 @@ function ReportForm({ id }) {
       />
       {errors.reason && <p id="report-reason-error" className="text-sm text-red-700">{errors.reason.message}</p>}
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" className="button-primary" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Submit report'}</button>
-        <button type="button" className="text-link text-sm" disabled={isSubmitting} onClick={() => { reset(); setOpen(false); }}>Cancel</button>
+        <button type="submit" className="button-primary" disabled={isSubmitting}>{t(isSubmitting ? 'Submitting…' : 'Submit report')}</button>
+        <button type="button" className="text-link text-sm" disabled={isSubmitting} onClick={() => { reset(); setOpen(false); }}>{t('Cancel')}</button>
       </div>
     </form>
   );

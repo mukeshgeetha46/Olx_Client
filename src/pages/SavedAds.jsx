@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { apiErrorMessage } from '../api/http.js';
 import { marketplace } from '../api/marketplace.js';
 import AdGrid from '../components/AdGrid.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import { useToast } from '../hooks/useToast.js';
 import './saved-ads.css';
@@ -11,6 +12,7 @@ const statusLabels = { active: 'Active', pending: 'Pending review', sold: 'Sold'
 const statusOrder = ['active', 'sold', 'pending', 'rejected'];
 
 function SavedAds({ favorites = false }) {
+  const { t } = useLanguage();
   const [revision, setRevision] = useState(0);
   const [pending, setPending] = useState(null);
   const [status, setStatus] = useState('active');
@@ -46,7 +48,7 @@ function SavedAds({ favorites = false }) {
         </button>
       );
     }
-    return <span className={`managed-status managed-status-${ad.status}`}>{statusLabels[ad.status]}</span>;
+    return <span className={`managed-status managed-status-${ad.status}`}>{t(statusLabels[ad.status])}</span>;
   }
 
   function actions(ad) {
@@ -54,11 +56,11 @@ function SavedAds({ favorites = false }) {
       <div aria-busy={pending === ad.id}>
         {ad.rejectionReason && <p className="break-words text-sm text-red-700">{ad.rejectionReason}</p>}
         <div className="managed-controls">
-          <Link className="managed-control" to={`/ads/${ad.id}/edit`}>Edit</Link>
+          <Link className="managed-control" to={`/ads/${ad.id}/edit`}>{t('Edit')}</Link>
           {ad.status === 'active' && (
-            <button type="button" className="managed-control" disabled={pending !== null} onClick={() => update(ad.id, marketplace.markSold, 'Ad marked as sold.')}>Mark as sold</button>
+            <button type="button" className="managed-control" disabled={pending !== null} onClick={() => update(ad.id, marketplace.markSold, 'Ad marked as sold.')}>{t('Mark as sold')}</button>
           )}
-          <button type="button" className="managed-delete" disabled={pending !== null} onClick={() => deleteAd(ad)}>Delete</button>
+          <button type="button" className="managed-delete" disabled={pending !== null} onClick={() => deleteAd(ad)}>{t('Delete')}</button>
         </div>
       </div>
     );
@@ -68,21 +70,21 @@ function SavedAds({ favorites = false }) {
     <section className="stitch-saved">
       <div className="stitch-saved-heading">
         <div>
-          <h1>{favorites ? 'Favorites' : 'My Ads'}</h1>
-          <p>{favorites ? 'Listings you saved to compare or message sellers later.' : 'Manage your active listings, update pricing, or mark items as sold.'}</p>
+          <h1>{t(favorites ? 'Favorites' : 'My Ads')}</h1>
+          <p>{t(favorites ? 'Listings you saved to compare or message sellers later.' : 'Manage your active listings, update pricing, or mark items as sold.')}</p>
         </div>
-        {favorites ? (result.data && <p className="saved-count" aria-live="polite">{ads.length} saved {ads.length === 1 ? 'ad' : 'ads'}</p>) : (
+        {favorites ? (result.data && <p className="saved-count" aria-live="polite">{t(ads.length === 1 ? '{count} saved ad' : '{count} saved ads', { count: ads.length })}</p>) : (
           <div className="managed-status-picker" role="group" aria-label="Filter my ads by status">
             {statusOrder.filter((value) => value === 'active' || value === 'sold' || value === status || counts[value] > 0).map((value) => (
               <button className="stitch-chip" type="button" key={value} aria-pressed={value === status} onClick={() => setStatus(value)}>
-                {statusLabels[value]}{result.data && ` (${counts[value]})`}
+                {t(statusLabels[value])}{result.data && ` (${counts[value]})`}
               </button>
             ))}
           </div>
         )}
       </div>
       <AdGrid result={visible} actions={favorites ? undefined : actions} imageOverlay={imageOverlay} stitch managed={!favorites}
-        emptyMessage={favorites ? 'You have no active favorites.' : ads.length ? `You have no ads with status: ${statusLabels[status]}.` : 'You haven’t posted any ads yet.'} />
+        emptyMessage={t(favorites ? 'You have no active favorites.' : ads.length ? 'You have no ads with status: {status}.' : 'You haven’t posted any ads yet.', { status: t(statusLabels[status]) })} />
     </section>
   );
 }

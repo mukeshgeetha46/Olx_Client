@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { LanguageProvider } from './context/LanguageContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 import AdDetail from './pages/AdDetail.jsx';
 import { EditAd, NewAd } from './pages/AdEditor.jsx';
 import AdList from './pages/AdList.jsx';
 import AuthPage from './pages/AuthPage.jsx';
+import Account, { LanguageSettings } from './pages/Account.jsx';
+import Cart from './pages/Cart.jsx';
 import Chat from './pages/Chat.jsx';
 import Home from './pages/Home.jsx';
 import Profile from './pages/Profile.jsx';
@@ -28,14 +31,17 @@ createRoot(document.getElementById('root')).render(
       <ToastProvider>
         <AuthProvider>
           <Routes>
-            <Route element={<Layout />}>
+            <Route element={<LanguageProvider><Layout /></LanguageProvider>}>
               <Route index element={<Home />} />
               <Route path="ads" element={<AdList />} />
               <Route path="ads/:id" element={<AdDetail />} />
               <Route path="login" element={<AuthPage key="login" />} />
               <Route path="register" element={<AuthPage key="register" registering />} />
               <Route element={<ProtectedRoute />}>
-                <Route path="profile" element={<Profile />} />
+                <Route path="profile" element={<Account />} />
+                <Route path="profile/settings" element={<Profile />} />
+                <Route path="profile/language" element={<LanguageSettings />} />
+                <Route path="cart" element={<Cart />} />
                 <Route path="favorites" element={<Favorites />} />
                 <Route path="my-ads" element={<MyAds />} />
                 <Route path="chat/:id?" element={<Chat />} />

@@ -5,6 +5,7 @@ import { apiErrorMessage, mediaUrl } from '../api/http.js';
 import { marketplace } from '../api/marketplace.js';
 import CategoryOptions from '../components/CategoryOptions.jsx';
 import Field from '../components/Field.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import { useToast } from '../hooks/useToast.js';
@@ -16,6 +17,7 @@ const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const requiredText = (message) => (value) => Boolean(value.trim()) || message;
 
 function AdForm({ categories, ad }) {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const showToast = useToast();
   const [retained, setRetained] = useState(ad?.images ?? []);
@@ -91,9 +93,9 @@ function AdForm({ categories, ad }) {
 
   return (
     <form className="stitch-editor-card" onSubmit={handleSubmit(submit)} noValidate>
-      <Field id="ad-title" label="Title" placeholder="e.g. Samsung Galaxy S26 256GB — Like New" maxLength={150} error={errors.title?.message} registration={register('title', { validate: requiredText('Enter a title.') })} />
+      <Field id="ad-title" label={t('Title')} placeholder="e.g. Samsung Galaxy S26 256GB — Like New" maxLength={150} error={errors.title?.message} registration={register('title', { validate: requiredText('Enter a title.') })} />
       <div className="space-y-1.5">
-        <label className="block text-sm font-semibold text-slate-700" htmlFor="ad-description">Description</label>
+        <label className="block text-sm font-semibold text-slate-700" htmlFor="ad-description">{t('Description')}</label>
         <textarea
           id="ad-description" className="field resize-y" maxLength={12000}
           placeholder="Mention condition, included accessories, warranty status, and pickup preferences…"
@@ -103,21 +105,21 @@ function AdForm({ categories, ad }) {
         {errors.description && <p id="description-error" className="text-sm text-red-700">{errors.description.message}</p>}
       </div>
       <div className="stitch-editor-price-category">
-        <Field id="ad-price" label="Price (₹)" placeholder="20000" inputMode="decimal" error={errors.price?.message} registration={register('price', { validate: validatePrice })} />
+        <Field id="ad-price" label={t('Price (₹)')} placeholder="20000" inputMode="decimal" error={errors.price?.message} registration={register('price', { validate: validatePrice })} />
         <div className="stitch-editor-category space-y-1.5">
-          <label className="block text-sm font-semibold text-slate-700" htmlFor="ad-category">Category</label>
+          <label className="block text-sm font-semibold text-slate-700" htmlFor="ad-category">{t('Category')}</label>
           <select id="ad-category" className="field" aria-invalid={Boolean(errors.categoryId)} aria-describedby={errors.categoryId ? 'category-error' : undefined} {...register('categoryId', { required: 'Choose a category.' })}>
-            <option value="">Choose a category</option>
+            <option value="">{t('Choose a category')}</option>
             <CategoryOptions categories={categories} />
           </select>
           {errors.categoryId && <p id="category-error" className="text-sm text-red-700">{errors.categoryId.message}</p>}
         </div>
       </div>
-      <Field id="ad-location" label="Location" placeholder="e.g. Chennai, Adyar" maxLength={150} error={errors.location?.message} registration={register('location', { validate: requiredText('Enter a location.') })} />
+      <Field id="ad-location" label={t('Location')} placeholder="e.g. Chennai, Adyar" maxLength={150} error={errors.location?.message} registration={register('location', { validate: requiredText('Enter a location.') })} />
       <div className="stitch-editor-photos" role="group" aria-labelledby="editor-photos-label">
         <div className="stitch-editor-photo-heading">
-          <h2 id="editor-photos-label">Photos</h2>
-          <p role="status">{previews.length} of {maxImages} photos added</p>
+          <h2 id="editor-photos-label">{t('Photos')}</h2>
+          <p role="status">{t('{count} of {max} photos added', { count: previews.length, max: maxImages })}</p>
         </div>
         <input
           ref={filePicker} id="ad-photos" type="file" multiple accept="image/jpeg,image/png,image/webp"
@@ -129,9 +131,9 @@ function AdForm({ categories, ad }) {
             type="button" className="stitch-editor-picker" onClick={() => filePicker.current.click()}
             disabled={isSubmitting || previews.length === maxImages} aria-describedby="photos-help"
           >
-            {previews.length ? 'Add more photos' : 'Add photos'}
+            {t(previews.length ? 'Add more photos' : 'Add photos')}
           </button>
-          <p id="photos-help">Select multiple JPG, PNG, or WebP files, up to 5 MB each.</p>
+          <p id="photos-help">{t('Select multiple JPG, PNG, or WebP files, up to 5 MB each.')}</p>
         </div>
         {imageError && <p role="alert" className="mt-3 text-sm text-red-700">{imageError}</p>}
         {previews.length > 0 && (
@@ -139,28 +141,29 @@ function AdForm({ categories, ad }) {
             {previews.map(({ key, url, remove }, index) => (
               <li key={key} className="relative overflow-hidden rounded-lg border border-slate-200">
                 <img className="aspect-square w-full object-cover" src={url} alt={`Photo ${index + 1}`} />
-                {index === 0 && <span className="absolute left-1 top-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-xs font-semibold text-white">Cover photo</span>}
-                <button className="w-full px-2 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100" type="button" onClick={remove} disabled={isSubmitting} aria-label={`Remove photo ${index + 1}`}>Remove</button>
+                {index === 0 && <span className="absolute left-1 top-1 rounded bg-slate-900/80 px-1.5 py-0.5 text-xs font-semibold text-white">{t('Cover photo')}</span>}
+                <button className="w-full px-2 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100" type="button" onClick={remove} disabled={isSubmitting} aria-label={`Remove photo ${index + 1}`}>{t('Remove')}</button>
               </li>
             ))}
           </ul>
         )}
       </div>
       <div className="stitch-editor-actions">
-        <Link className="stitch-editor-cancel" to={ad ? `/ads/${ad.id}` : '/ads'}>Cancel</Link>
-        <button className="button-primary" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : (ad ? 'Save ad' : 'Publish ad')}</button>
+        <Link className="stitch-editor-cancel" to={ad ? `/ads/${ad.id}` : '/ads'}>{t('Cancel')}</Link>
+        <button className="button-primary" type="submit" disabled={isSubmitting}>{t(isSubmitting ? 'Submitting…' : (ad ? 'Save ad' : 'Publish ad'))}</button>
       </div>
     </form>
   );
 }
 
 function EditorPage({ ad }) {
+  const { t } = useLanguage();
   const categories = useMarketplaceQuery(marketplace.categories);
   return (
     <section className="stitch-editor">
       <header>
-        <h1>{ad ? 'Edit ad' : 'Post an ad'}</h1>
-        <p>{ad ? 'Update your listing details and photos.' : 'Add clear photos, an honest description, and your asking price to reach local buyers fast.'}</p>
+        <h1>{t(ad ? 'Edit ad' : 'Post an ad')}</h1>
+        <p>{t(ad ? 'Update your listing details and photos.' : 'Add clear photos, an honest description, and your asking price to reach local buyers fast.')}</p>
       </header>
       {categories.loading && <p role="status" className="text-slate-600">Loading categories…</p>}
       {categories.error && <p className="text-slate-700">{categories.error}</p>}
