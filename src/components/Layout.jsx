@@ -41,7 +41,7 @@ export default function Layout() {
         <div className="page-width header-layout">
           <Link className="brand" to="/">
             <span className="brand-mark" aria-hidden="true"><i /></span>
-            <span>QuickSell</span>
+            <span>QuickSell KJHJHLJHG</span>
           </Link>
           <nav aria-label="Marketplace" className="header-market">
             <NavLink to="/ads" className={linkClass}>Browse ads</NavLink>
@@ -49,22 +49,22 @@ export default function Layout() {
           <div className="header-post"><Link className="button-primary" to="/post-ad"><span aria-hidden="true">+</span> Post ad</Link></div>
           <nav aria-label="Account" className="header-account">
             {!loading && (user ? (
-                <>
-                  <NavLink className={linkClass} to="/my-ads">My Ads</NavLink>
-                  <NavLink className={linkClass} to="/favorites">Favorites</NavLink>
-                  <NavLink className={linkClass} to="/chat">Chats</NavLink>
-                  <NavLink className={linkClass} to="/profile">Profile</NavLink>
-                  {user.role === 'admin' && <NavLink className={linkClass} to="/admin">Admin</NavLink>}
-                  <button type="button" className="nav-link" onClick={signOut} disabled={signingOut}>
-                    {signingOut ? 'Signing out…' : 'Sign out'}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <NavLink className={linkClass} to="/login">Sign in</NavLink>
-                  <NavLink className={linkClass} to="/register">Register</NavLink>
-                </>
-              ))}
+              <>
+                <NavLink className={linkClass} to="/my-ads">My Ads</NavLink>
+                <NavLink className={linkClass} to="/favorites">Favorites</NavLink>
+                <NavLink className={linkClass} to="/chat">Chats</NavLink>
+                <NavLink className={linkClass} to="/profile">Profile</NavLink>
+                {user.role === 'admin' && <NavLink className={linkClass} to="/admin">Admin</NavLink>}
+                <button type="button" className="nav-link" onClick={signOut} disabled={signingOut}>
+                  {signingOut ? 'Signing out…' : 'Sign out'}
+                </button>
+              </>
+            ) : (
+              <>
+                <NavLink className={linkClass} to="/login">Sign in</NavLink>
+                <NavLink className={linkClass} to="/register">Register</NavLink>
+              </>
+            ))}
           </nav>
         </div>
       </header>
