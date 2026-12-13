@@ -19,9 +19,12 @@
 .stitch-category-tag { border-radius: 999px; padding: 4px 8px; background: #e0e1f4; color: var(--primary); font-size: 12px; line-height: 16px; font-weight: 600; }
 .stitch-category-tag:hover { text-decoration: underline; }
 .stitch-detail-favorite { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); }
-.stitch-detail-favorite:hover, .stitch-detail-favorite[aria-pressed='true'] { color: var(--primary); border-color: var(--primary); background: #e0e1f4; }
+.stitch-detail-favorite:hover { color: var(--primary); border-color: var(--primary); }
+.stitch-detail-favorite[aria-pressed='true'] { color: #b91c1c; border-color: #b91c1c; background: #fff1f1; }
 .stitch-detail-favorite:disabled { opacity: .55; }
+.stitch-detail-favorite[aria-disabled='true'] { cursor: wait; }
 .stitch-detail-favorite .stitch-icon { font-size: 20px; }
+.stitch-detail-heart { font-size: 22px; line-height: 1; }
 .stitch-summary h1 { font: 700 32px/38px 'Bricolage Grotesque', sans-serif; letter-spacing: -.25px; }
 .stitch-detail-price { margin-top: 4px; font: 700 36px/42px 'Bricolage Grotesque', sans-serif; letter-spacing: -.5px; }
 .stitch-detail-location { display: flex; align-items: center; gap: 4px; margin-top: 16px; color: var(--muted); font-size: 14px; line-height: 20px; }

@@ -47,7 +47,7 @@ function StatusChart({ total, counts }) {
 }
 
 function CategoryChart({ categories }) {
-  const largest = categories[0]?.count ?? 0;
+  const largest = categories?.[0]?.count ?? 0;
   const magnitude = 10 ** Math.floor(Math.log10(Math.max(1, largest / 3)));
   const step = Math.max(1, Math.ceil(largest / (3 * magnitude)) * magnitude);
   const max = step * 3;
@@ -61,7 +61,7 @@ function CategoryChart({ categories }) {
         </div>
         <Link className="admin-link" to="/admin/categories">Manage categories</Link>
       </header>
-      {categories.length ? (
+      {categories?.length ? (
         <div className="admin-category-chart">
           <div className="admin-axis" aria-hidden="true">
             {[max, step * 2, step, 0].map((tick) => <div key={tick}><span>{formatCount(tick)}</span></div>)}
@@ -79,7 +79,9 @@ function CategoryChart({ categories }) {
             ))}
           </ul>
         </div>
-      ) : <p className="admin-chart-empty">No active listings yet.</p>}
+      ) : (
+        <p className="admin-chart-empty">{categories ? 'No active listings yet.' : 'Category totals are unavailable.'}</p>
+      )}
     </section>
   );
 }
@@ -88,11 +90,12 @@ export default function AdminDashboard() {
   const { data, error, loading } = useOutletContext();
 
   if (loading) return <p role="status" className="admin-notice">Loading dashboard…</p>;
-  if (error) return <p role="alert" className="admin-notice">{error}</p>;
+  if (error || !data) return <p role="alert" className="admin-notice">{error || 'Dashboard data is unavailable.'}</p>;
 
   const active = data.adsByStatus.active;
+  const weeklySignups = data.newUsers == null ? 'Weekly signups unavailable' : `${formatCount(data.newUsers)} joined in the last 7 days`;
   const metrics = [
-    ['Total users', data.totalUsers, 'group', `${formatCount(data.newUsers)} joined in the last 7 days`],
+    ['Total users', data.totalUsers, 'group', weeklySignups],
     ['Total ads', data.totalAds, 'storefront', `${formatCount(active)} active ${plural(active, 'listing', 'listings')}`],
     ['Pending reports', data.pendingReports, 'flag', data.pendingReports ? 'Awaiting review' : 'Queue clear'],
   ];

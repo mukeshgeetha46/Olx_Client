@@ -14,11 +14,15 @@ export function FavoriteButton({ id }) {
   const favorite = selection ?? saved.data?.favorite ?? false;
 
   async function toggle() {
+    if (saving) return;
+    const next = !favorite;
+    setSelection(next);
     setSaving(true);
     try {
-      const updated = favorite ? await marketplace.removeFavorite(id) : await marketplace.addFavorite(id);
-      setSelection(updated.favorite);
+      const updated = next ? await marketplace.addFavorite(id) : await marketplace.removeFavorite(id);
+      setSelection(updated?.favorite ?? next);
     } catch (error) {
+      setSelection(favorite);
       showToast({ kind: 'error', message: apiErrorMessage(error) });
     } finally {
       setSaving(false);
@@ -29,9 +33,11 @@ export function FavoriteButton({ id }) {
     <button
       type="button" onClick={toggle} aria-pressed={favorite} aria-label={favorite ? 'Remove favorite' : 'Favorite ad'}
       className="stitch-detail-favorite"
-      disabled={saved.loading || Boolean(saved.error) || saving}
+      disabled={saved.loading || Boolean(saved.error)} aria-disabled={saving || undefined}
     >
-      <span className="stitch-icon" aria-hidden="true">favorite</span>
+      {favorite ? <span className="stitch-detail-heart" aria-hidden="true">♥</span> : (
+        <span className="stitch-icon" aria-hidden="true">favorite</span>
+      )}
     </button>
   );
 }
