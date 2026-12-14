@@ -121,6 +121,10 @@
 .admin-list-title h2 { font: 600 24px/30px 'Bricolage Grotesque', sans-serif; }
 .admin-list-title span, .admin-account-note { color: var(--muted); font-size: 12px; }
 .admin-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.admin-ad-summary { display: flex; align-items: center; min-width: 0; gap: 16px; }
+.admin-ad-thumbnail { display: grid; place-items: center; flex: 0 0 72px; height: 64px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); color: var(--muted); }
+.admin-ad-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.admin-ad-thumbnail > span { display: grid; justify-items: center; gap: 2px; font-size: 11px; }
 .admin-row-copy { min-width: 0; overflow-wrap: anywhere; }
 .admin-row-copy p { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 20px; }
 .admin-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }

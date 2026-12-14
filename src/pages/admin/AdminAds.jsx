@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useSearchParams } from 'react-router-dom';
 import { adminApi } from '../../api/admin.js';
+import { mediaUrl } from '../../api/http.js';
 import { useAdminMutation } from '../../hooks/useAdminMutation.js';
 import { useMarketplaceQuery } from '../../hooks/useMarketplaceQuery.js';
 import { formatPrice } from '../../utils/price.js';
@@ -10,6 +11,19 @@ import AdminList from './AdminList.jsx';
 const statuses = {
   all: 'All statuses', pending: 'Pending review', active: 'Active', sold: 'Sold', rejected: 'Rejected',
 };
+
+function AdThumbnail({ url }) {
+  const [failedUrl, setFailedUrl] = useState(null);
+  return (
+    <div className="admin-ad-thumbnail">
+      {url && failedUrl !== url ? (
+        <img src={mediaUrl(url)} alt="" width="72" height="64" loading="lazy" onError={() => setFailedUrl(url)} />
+      ) : (
+        <span><span className="stitch-icon" aria-hidden="true">photo_camera</span>No photo</span>
+      )}
+    </div>
+  );
+}
 
 function RejectForm({ onReject, cancel, pending }) {
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { reason: '' } });
@@ -71,13 +85,16 @@ export default function AdminAds() {
       <AdminList result={result} empty={status === 'pending' ? 'No ads are waiting for review.' : 'No ads match this status.'} render={(ad) => (
         <>
           <div className="admin-row">
-            <div className="admin-row-copy">
-              <div className="admin-row-title">
-                <Link className="admin-item-name" to={`/ads/${ad.id}`}>{ad.title}</Link>
-                <span className={`admin-badge is-${ad.status}`}>{statuses[ad.status]}</span>
+            <div className="admin-ad-summary">
+              <AdThumbnail url={ad.images?.[0]?.url} />
+              <div className="admin-row-copy">
+                <div className="admin-row-title">
+                  <Link className="admin-item-name" to={`/ads/${ad.id}`}>{ad.title}</Link>
+                  <span className={`admin-badge is-${ad.status}`}>{statuses[ad.status]}</span>
+                </div>
+                <p>{ad.seller.name} · {ad.category.name} · {formatPrice(ad.price)}</p>
+                {ad.rejectionReason && <p className="break-words text-sm text-red-700">{ad.rejectionReason}</p>}
               </div>
-              <p>{ad.seller.name} · {ad.category.name} · {formatPrice(ad.price)}</p>
-              {ad.rejectionReason && <p className="break-words text-sm text-red-700">{ad.rejectionReason}</p>}
             </div>
             <div className="admin-actions">
               {ad.status === 'pending' ? (
