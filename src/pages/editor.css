@@ -46,6 +46,16 @@
 .stitch-editor-card .field[aria-invalid='true'] { border-color: #ba1a1a; }
 .stitch-editor-card .field::placeholder { color: var(--muted); opacity: 1; }
 .stitch-editor-card textarea.field { min-height: 98px; }
+.stitch-location { min-width: 0; }
+.stitch-location .field { margin-top: 4px; }
+.stitch-location > p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.stitch-location > .stitch-location-error { color: #ba1a1a; }
+.stitch-location-results { margin-top: 6px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.stitch-location-results ul { max-height: 220px; overflow-y: auto; }
+.stitch-location-results li { padding: 10px 16px; cursor: pointer; font-size: 14px; overflow-wrap: anywhere; }
+.stitch-location-results li:hover, .stitch-location-results li[aria-selected='true'] { background: var(--inset); color: var(--primary); }
+.stitch-location-results p, .stitch-location-results button { padding: 8px 16px; font-size: 13px; }
+.stitch-location-results > a { display: block; padding: 4px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; text-decoration: underline; }
 .stitch-editor-price-category { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .stitch-editor-category { position: relative; }
 .stitch-editor-category select.field { appearance: none; padding-right: 32px; }

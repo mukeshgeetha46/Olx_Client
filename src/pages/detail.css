@@ -15,6 +15,14 @@
 .stitch-gallery-thumb:hover { border-color: var(--primary); }
 .stitch-detail-sidebar { grid-area: sidebar; display: grid; gap: 24px; }
 .stitch-detail-card { border-radius: 12px; padding: 24px; overflow-wrap: anywhere; }
+.stitch-listing-map h2 { font: 600 18px/1.35 'Bricolage Grotesque', sans-serif; }
+.stitch-listing-map > p { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.stitch-listing-map summary { width: fit-content; min-height: 32px; margin-top: 8px; padding-block: 6px; cursor: pointer; }
+.stitch-map-content { display: grid; gap: 8px; margin-top: 8px; }
+.stitch-map-content iframe { display: block; width: 100%; height: 250px; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); }
+.stitch-map-content p { color: var(--muted); font-size: 12px; }
+.stitch-map-content a { width: fit-content; }
+.stitch-map-content a .stitch-icon { margin-inline-start: 4px; font-size: 16px; }
 .stitch-summary-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .stitch-category-tag { border-radius: 999px; padding: 4px 8px; background: #e0e1f4; color: var(--primary); font-size: 12px; line-height: 16px; font-weight: 600; }
 .stitch-category-tag:hover { text-decoration: underline; }

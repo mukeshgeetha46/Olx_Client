@@ -5,6 +5,7 @@ import { apiErrorMessage, mediaUrl } from '../api/http.js';
 import { marketplace } from '../api/marketplace.js';
 import CategoryOptions from '../components/CategoryOptions.jsx';
 import Field from '../components/Field.jsx';
+import LocationPicker from '../components/LocationPicker.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
@@ -25,10 +26,10 @@ function AdForm({ categories, ad }) {
   const [imageError, setImageError] = useState('');
   const localUrls = useRef(new Set());
   const filePicker = useRef(null);
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
+  const { register, handleSubmit, control, setValue, getValues, clearErrors, formState: { errors, isSubmitting } } = useForm({
     defaultValues: {
       title: ad?.title ?? '', description: ad?.description ?? '', price: ad?.price ?? '',
-      categoryId: ad ? String(ad.categoryId) : '', location: ad?.location ?? '',
+      categoryId: ad ? String(ad.categoryId) : '', location: ad?.location ?? '', locationToken: '',
     },
   });
 
@@ -71,9 +72,10 @@ function AdForm({ categories, ad }) {
     setImageError('');
   }
 
-  async function submit(fields) {
+  async function submit({ locationToken, ...fields }) {
     const body = new FormData();
     for (const [field, value] of Object.entries(fields)) body.set(field, value.trim());
+    if (locationToken) body.set('locationToken', locationToken);
     if (ad) body.set('keepImageIds', JSON.stringify(retained.map(({ id }) => id)));
     for (const { file } of added) body.append('images', file);
 
@@ -115,7 +117,7 @@ function AdForm({ categories, ad }) {
           {errors.categoryId && <p id="category-error" className="text-sm text-red-700">{errors.categoryId.message}</p>}
         </div>
       </div>
-      <Field id="ad-location" label={t('Location')} placeholder="e.g. Chennai, Adyar" maxLength={150} error={errors.location?.message} registration={register('location', { validate: requiredText('Enter a location.') })} />
+      <LocationPicker control={control} setValue={setValue} getValues={getValues} clearErrors={clearErrors} savedLocation={ad?.location} />
       <div className="stitch-editor-photos" role="group" aria-labelledby="editor-photos-label">
         <div className="stitch-editor-photo-heading">
           <h2 id="editor-photos-label">{t('Photos')}</h2>
