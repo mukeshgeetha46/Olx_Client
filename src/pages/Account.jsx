@@ -48,7 +48,7 @@ export default function Account() {
             <div><dt>{t('Email address')}</dt><dd>{user.email}</dd></div>
             <div><dt>{t('Phone number')}</dt><dd>{user.phone || t('Not provided')}</dd></div>
           </dl>
-          <Link className="button-primary" to="/profile/settings">{t('View and edit profile')}</Link>
+          <Link className="button-primary" to="/profile/edit">{t('View and edit profile')}</Link>
         </section>
         <nav className="account-card account-menu" aria-label={t('Account')}>
           <Link to="/profile/settings"><span className="stitch-icon" aria-hidden="true">settings</span>{t('Settings')}</Link>

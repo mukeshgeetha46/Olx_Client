@@ -76,7 +76,7 @@ export default function AdDetail() {
             </div>
             {showActions && !ownAd && <StartChat adId={ad.id} user={user} />}
           </section>
-          {ad.location && <ListingMap key={ad.id} ad={ad} />}
+          <ListingMap key={ad.id} ad={ad} />
         </div>
         <section className="stitch-detail-card stitch-description" aria-labelledby="description-heading">
           <header><h2 id="description-heading">{t('Description')}</h2><span>AD #QS-{ad.id}</span></header>

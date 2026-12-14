@@ -6,7 +6,7 @@ import ChatThread from '../components/ChatThread.jsx';
 import ChatAvatar from '../components/ChatAvatar.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
-import { useChatSocket } from '../hooks/useChatSocket.js';
+import { useChatConnection } from '../hooks/useChatSocket.js';
 import { useToast } from '../hooks/useToast.js';
 import './chat.css';
 
@@ -25,7 +25,7 @@ export default function Chat() {
   const { id } = useParams();
   const { user } = useAuth();
   const { t } = useLanguage();
-  const { socket, connected, status } = useChatSocket();
+  const { socket, connected, status } = useChatConnection();
   const showToast = useToast();
   const [conversations, setConversations] = useState(null);
   const [firstConversation, setFirstConversation] = useState(null);

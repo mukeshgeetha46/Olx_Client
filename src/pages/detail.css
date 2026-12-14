@@ -17,7 +17,7 @@
 .stitch-detail-card { border-radius: 12px; padding: 24px; overflow-wrap: anywhere; }
 .stitch-listing-map h2 { font: 600 18px/1.35 'Bricolage Grotesque', sans-serif; }
 .stitch-listing-map > p { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 14px; }
-.stitch-listing-map summary { width: fit-content; min-height: 32px; margin-top: 8px; padding-block: 6px; cursor: pointer; }
+.stitch-listing-map > .stitch-map-alert { padding: 8px 12px; border-radius: 8px; background: #fff5e7; color: #854400; }
 .stitch-map-content { display: grid; gap: 8px; margin-top: 8px; }
 .stitch-map-content iframe { display: block; width: 100%; height: 250px; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); }
 .stitch-map-content p { color: var(--muted); font-size: 12px; }

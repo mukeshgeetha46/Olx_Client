@@ -14,6 +14,7 @@ import Cart from './pages/Cart.jsx';
 import Chat from './pages/Chat.jsx';
 import Home from './pages/Home.jsx';
 import Profile from './pages/Profile.jsx';
+import ProfileSettings from './pages/ProfileSettings.jsx';
 import { Favorites, MyAds } from './pages/SavedAds.jsx';
 import AdminAds from './pages/admin/AdminAds.jsx';
 import AdminCategories from './pages/admin/AdminCategories.jsx';
@@ -39,7 +40,8 @@ createRoot(document.getElementById('root')).render(
               <Route path="register" element={<AuthPage key="register" registering />} />
               <Route element={<ProtectedRoute />}>
                 <Route path="profile" element={<Account />} />
-                <Route path="profile/settings" element={<Profile />} />
+                <Route path="profile/edit" element={<Profile />} />
+                <Route path="profile/settings/:section?" element={<ProfileSettings />} />
                 <Route path="profile/language" element={<LanguageSettings />} />
                 <Route path="cart" element={<Cart />} />
                 <Route path="favorites" element={<Favorites />} />

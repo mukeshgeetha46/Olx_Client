@@ -54,8 +54,8 @@ export default function Profile() {
   const image = previewUrl ?? (user.avatarUrl ? mediaUrl(user.avatarUrl) : null);
 
   return (
-    <section className="stitch-profile" aria-label={t('Settings')}>
-      <AccountHeading title={t('Settings')} />
+    <section className="stitch-profile" aria-label={t('Edit profile')}>
+      <AccountHeading title={t('Edit profile')} />
       <p className="account-description">{t('Keep your seller details and contact information up to date for buyers.')}</p>
       <form className="stitch-profile-card" onSubmit={handleSubmit(save)} noValidate>
         <div className="stitch-profile-photo">

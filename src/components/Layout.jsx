@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import { ChatSocketContext, useChatSocket } from '../hooks/useChatSocket.js';
+import { useToast } from '../hooks/useToast.js';
+import ChatNotifications from './ChatNotifications.jsx';
 import ProfileAvatar from './ProfileAvatar.jsx';
 
 const linkClass = ({ isActive }) => isActive
@@ -10,13 +13,29 @@ const linkClass = ({ isActive }) => isActive
 
 export default function Layout() {
   const { user, loading } = useAuth();
+  const userId = user?.id;
+  const chat = useChatSocket(userId);
+  const { socket } = chat;
+  const showToast = useToast();
   const { t } = useLanguage();
   const { pathname } = useLocation();
   const authPage = /^\/(?:login|register)\/?$/i.test(pathname);
-  const stitchMarketplace = authPage || pathname === '/' || /^\/(?:admin(?:\/[^/]+)?|ads(?:\/[^/]+(?:\/edit)?)?|chat(?:\/[^/]+)?|my-ads|favorites|profile(?:\/(?:settings|language))?|cart|post-ad)\/?$/i.test(pathname);
+  const stitchMarketplace = authPage || pathname === '/' || /^\/(?:admin(?:\/[^/]+)?|ads(?:\/[^/]+(?:\/edit)?)?|chat(?:\/[^/]+)?|my-ads|favorites|profile(?:\/(?:settings(?:\/[^/]+)?|language|edit))?|cart|post-ad)\/?$/i.test(pathname);
   const help = useRef(null);
   const [footerTopic, setFooterTopic] = useState('Help');
   const content = useRef(null);
+  const outsideChat = !/^\/chat(?:\/|$)/i.test(pathname);
+  const showChatNotification = Boolean(user && user.chatNotifications !== false && outsideChat);
+  const notificationText = t('New chat message');
+
+  useEffect(() => {
+    if (!showChatNotification) return;
+    function notify(message) {
+      if (message.senderId !== userId) showToast({ kind: 'success', message: notificationText });
+    }
+    socket.on('chat:message', notify);
+    return () => { socket.off('chat:message', notify); };
+  }, [socket, userId, showChatNotification, notificationText, showToast]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -49,6 +68,7 @@ export default function Layout() {
                 <NavLink className="header-avatar-link" to="/profile" aria-label={t('Profile')} title={t('Profile')}>
                   <ProfileAvatar user={user} />
                 </NavLink>
+                <ChatNotifications key={userId} socket={socket} userId={userId} />
               </>
             ) : (
               <>
@@ -60,7 +80,7 @@ export default function Layout() {
         </div>
       </header>}
       <main ref={content} className={`page-width site-main${authPage ? ' stitch-auth-shell' : ''}`}>
-        <Outlet />
+        <ChatSocketContext.Provider value={chat}><Outlet /></ChatSocketContext.Provider>
       </main>
       {stitchMarketplace && !authPage && <footer className="stitch-footer">
         <div className="page-width"><p><Link to="/">QuickSell</Link> <span>· {t('Local secondhand classifieds')}</span></p>

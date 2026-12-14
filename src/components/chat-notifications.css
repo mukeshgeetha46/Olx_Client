@@ -1,0 +1,41 @@
+.header-layout { position: relative; }
+.chat-notifications-trigger {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel, white);
+  color: var(--primary, #0037b0);
+}
+.chat-notifications-trigger:hover, .chat-notifications-trigger[aria-expanded='true'] { background: var(--inset, #f0f2f5); }
+.chat-notifications-trigger .stitch-icon { font-size: 22px; }
+.chat-notifications-count { position: absolute; top: -5px; right: -6px; min-width: 20px; padding: 1px 4px; border: 2px solid white; border-radius: 999px; background: #b91c1c; color: white; font-size: 10px; font-weight: 700; line-height: 14px; text-align: center; }
+.chat-notifications-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 24px;
+  z-index: 1;
+  width: min(360px, calc(100% - 32px));
+  border: 1px solid var(--line, #c4c5d7);
+  border-radius: 14px;
+  background: var(--panel, white);
+  color: var(--ink, #191c1e);
+  box-shadow: 0 8px 24px #191c1e25;
+}
+.chat-notifications-panel header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 12px 16px; }
+.chat-notifications-panel h2 { font-weight: 700; }
+.chat-notifications-panel header span, .chat-notifications-panel p { color: var(--muted, #434655); font-size: 13px; }
+.chat-notifications-panel ul { max-height: min(360px, 46dvh); overflow-y: auto; border-top: 1px solid var(--line, #c4c5d7); }
+.chat-notifications-panel li + li { border-top: 1px solid var(--line, #c4c5d7); }
+.chat-notifications-panel li a { display: flex; gap: 10px; padding: 10px 16px; }
+.chat-notifications-panel li a:hover, .chat-notifications-panel li a:focus-visible { background: var(--inset, #f0f2f5); outline-offset: -2px; }
+.chat-notifications-dot { width: 8px; height: 8px; flex: none; margin-top: 7px; border-radius: 50%; background: var(--primary, #0037b0); }
+.chat-notifications-copy { display: grid; gap: 2px; min-width: 0; font-size: 13px; }
+.chat-notifications-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-notifications-copy > span { color: var(--muted, #434655); }
+.chat-notifications-panel p, .chat-notifications-footer { padding: 12px 16px; }
+.chat-notifications-footer { display: block; border-top: 1px solid var(--line, #c4c5d7); }
+@media (max-width: 767px) { .chat-notifications-panel { right: 16px; } }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
-import { chatApi } from '../api/chat.js';
+import { chatApi, chatReadEvent } from '../api/chat.js';
 import { apiErrorMessage } from '../api/http.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useToast } from '../hooks/useToast.js';
@@ -27,6 +27,7 @@ export default function ChatThread({ id, userId, socket, connected, status }) {
   const sendingRef = useRef(false);
   const earlierRequest = useRef(null);
   const log = useRef(null);
+  const lastRead = useRef(0);
   const { register, handleSubmit, getValues, reset, formState: { errors, isSubmitting } } = useForm({ defaultValues: { body: '' } });
 
   useEffect(() => {
@@ -77,6 +78,39 @@ export default function ChatThread({ id, userId, socket, connected, status }) {
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [lastMessageId]);
+
+  useEffect(() => {
+    if (!lastMessageId) return;
+    const request = new AbortController();
+    let pending = false;
+
+    async function markRead() {
+      if (pending || lastRead.current >= lastMessageId || document.visibilityState !== 'visible' || !log.current?.getClientRects().length) return;
+      pending = true;
+      try {
+        await chatApi.markRead(id, lastMessageId, request.signal);
+        lastRead.current = Math.max(lastRead.current, lastMessageId);
+        window.dispatchEvent(new Event(chatReadEvent));
+      } catch {
+        // Keep it unread and retry when the thread receives a message or regains focus.
+      } finally {
+        pending = false;
+      }
+    }
+
+    void markRead();
+    document.addEventListener('visibilitychange', markRead);
+    window.addEventListener('focus', markRead);
+    window.addEventListener('resize', markRead);
+    socket.on('connect', markRead);
+    return () => {
+      request.abort();
+      document.removeEventListener('visibilitychange', markRead);
+      window.removeEventListener('focus', markRead);
+      window.removeEventListener('resize', markRead);
+      socket.off('connect', markRead);
+    };
+  }, [id, lastMessageId, socket]);
 
   async function loadEarlier() {
     const request = new AbortController();

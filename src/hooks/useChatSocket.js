@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { mediaUrl } from '../api/http.js';
-import { useToast } from './useToast.js';
 
-export function useChatSocket() {
+export const ChatSocketContext = createContext(null);
+export const useChatConnection = () => useContext(ChatSocketContext);
+
+export function useChatSocket(userId) {
   const [socket] = useState(() => io(mediaUrl('/'), {
     autoConnect: false,
     withCredentials: true,
@@ -13,9 +15,11 @@ export function useChatSocket() {
   }));
   const [status, setStatus] = useState('Connecting…');
   const [connected, setConnected] = useState(false);
-  const showToast = useToast();
-
   useEffect(() => {
+    setConnected(false);
+    setStatus('Connecting…');
+    if (!userId) return;
+
     function connect() {
       setConnected(true);
       setStatus('');
@@ -33,7 +37,6 @@ export function useChatSocket() {
         return;
       }
       setStatus(error.message);
-      showToast({ kind: 'error', message: error.message });
     }
 
     socket.on('connect', connect);
@@ -46,7 +49,7 @@ export function useChatSocket() {
       socket.off('connect_error', failed);
       socket.disconnect();
     };
-  }, [socket, showToast]);
+  }, [socket, userId]);
 
   return { socket, connected, status };
 }

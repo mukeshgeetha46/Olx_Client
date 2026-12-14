@@ -32,12 +32,41 @@ export function AuthProvider({ children }) {
     return profile;
   }
 
-  async function logout() {
-    await account.logout();
+  function exitSession() {
     startTransition(() => {
       setUser(null);
       navigate('/login', { replace: true });
     });
+  }
+
+  async function logout() {
+    await account.logout();
+    exitSession();
+  }
+
+  async function logoutAll() {
+    await account.logoutAll();
+    exitSession();
+  }
+
+  async function changePassword(fields) {
+    await account.changePassword(fields);
+    exitSession();
+  }
+
+  async function saveNotifications(fields) {
+    const saved = await account.saveNotifications(fields);
+    setUser((current) => current ? { ...current, ...saved } : current);
+  }
+
+  async function deleteAccount(fields) {
+    await account.remove(fields);
+    try {
+      localStorage.removeItem(`quicksell-cart:${user.id}`);
+    } catch {
+      // The account was removed even if browser storage is unavailable.
+    }
+    exitSession();
   }
 
   async function updateProfile(fields) {
@@ -52,7 +81,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, authenticate, logout, updateProfile }}>
+    <AuthContext.Provider value={{ user, loading, authenticate, logout, updateProfile, logoutAll, changePassword, saveNotifications, deleteAccount }}>
       {children}
     </AuthContext.Provider>
   );
