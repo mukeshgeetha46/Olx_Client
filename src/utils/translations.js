@@ -243,6 +243,22 @@ Installation canceled.|इंस्टॉल करना रद्द किय
 Chrome or Edge: Open the browser menu and choose Install QuickSell Lite or Add to home screen.|Chrome या Edge: ब्राउज़र मेनू में Install QuickSell Lite या Add to home screen चुनें।|Chrome அல்லது Edge: உலாவியின் பட்டியலில் Install QuickSell Lite அல்லது Add to home screen என்பதைத் தேர்ந்தெடுக்கவும்.|Chrome లేదా Edge: బ్రౌజర్ మెనూలో Install QuickSell Lite లేదా Add to home screen ఎంచుకోండి.|Chrome ಅಥವಾ Edge: ಬ್ರೌಸರ್ ಮೆನುವಿನಲ್ಲಿ Install QuickSell Lite ಅಥವಾ Add to home screen ಆಯ್ಕೆಮಾಡಿ.|Chrome അല്ലെങ്കിൽ Edge: ബ്രൗസർ മെനുവിൽ Install QuickSell Lite അല്ലെങ്കിൽ Add to home screen തിരഞ്ഞെടുക്കുക.
 iPhone or iPad: In Safari, tap Share, then Add to Home Screen.|iPhone या iPad: Safari में Share और फिर Add to Home Screen चुनें।|iPhone அல்லது iPad: Safari-யில் Share, பின்னர் Add to Home Screen என்பதைத் தேர்ந்தெடுக்கவும்.|iPhone లేదా iPad: Safariలో Share, తరువాత Add to Home Screen ఎంచుకోండి.|iPhone ಅಥವಾ iPad: Safari ಯಲ್ಲಿ Share ಮತ್ತು ನಂತರ Add to Home Screen ಆಯ್ಕೆಮಾಡಿ.|iPhone അല്ലെങ്കിൽ iPad: Safari-യിൽ Share, തുടർന്ന് Add to Home Screen തിരഞ്ഞെടുക്കുക.
 Mac Safari: Choose File, then Add to Dock.|Mac Safari: File और फिर Add to Dock चुनें।|Mac Safari: File, பின்னர் Add to Dock என்பதைத் தேர்ந்தெடுக்கவும்.|Mac Safari: File, తరువాత Add to Dock ఎంచుకోండి.|Mac Safari: File ಮತ್ತು ನಂತರ Add to Dock ಆಯ್ಕೆಮಾಡಿ.|Mac Safari: File, തുടർന്ന് Add to Dock തിരഞ്ഞെടുക്കുക.
+Follow|फ़ॉलो करें|பின்தொடர்க|అనుసరించండి|ಅನುಸರಿಸಿ|പിന്തുടരുക
+Following|फ़ॉलो कर रहे हैं|பின்தொடர்பவை|అనుసరిస్తున్నవారు|ಅನುಸರಿಸುತ್ತಿರುವವರು|പിന്തുടരുന്നവർ
+Followers|फ़ॉलोअर्स|பின்தொடர்பவர்கள்|అనుచరులు|ಅನುಯಾಯಿಗಳು|പിന്തുടരുന്നവർ
+Follow seller|विक्रेता को फ़ॉलो करें|விற்பவரைப் பின்தொடர்க|అమ్మకందారును అనుసరించండి|ಮಾರಾಟಗಾರರನ್ನು ಅನುಸರಿಸಿ|വിൽപ്പനക്കാരനെ പിന്തുടരുക
+Unfollow seller|विक्रेता को अनफ़ॉलो करें|விற்பவரைப் பின்தொடர்வதை நிறுத்துக|అమ్మకందారును అనుసరించడం ఆపండి|ಮಾರಾಟಗಾರರನ್ನು ಅನುಸರಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ|വിൽപ്പനക്കാരനെ പിന്തുടരുന്നത് നിർത്തുക
+Member since {date}|{date} से सदस्य|{date} முதல் உறுப்பினர்|{date} నుంచి సభ్యుడు|{date} ರಿಂದ ಸದಸ್ಯ|{date} മുതൽ അംഗം
+Loading profile…|प्रोफ़ाइल लोड हो रही है…|சுயவிவரம் ஏற்றப்படுகிறது…|ప్రొఫైల్ లోడ్ అవుతోంది…|ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ…|പ്രൊഫൈൽ ലോഡ് ചെയ്യുന്നു…
+Loading profiles…|प्रोफ़ाइलें लोड हो रही हैं…|சுயவிவரங்கள் ஏற்றப்படுகின்றன…|ప్రొఫైల్‌లు లోడ్ అవుతున్నాయి…|ಪ್ರೊಫೈಲ್‌ಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…|പ്രൊഫൈലുകൾ ലോഡ് ചെയ്യുന്നു…
+You have no followers yet.|अभी आपका कोई फ़ॉलोअर नहीं है।|இன்னும் உங்களை யாரும் பின்தொடரவில்லை.|మిమ్మల్ని ఇంకా ఎవరూ అనుసరించడం లేదు.|ಇನ್ನೂ ನಿಮ್ಮನ್ನು ಯಾರೂ ಅನುಸರಿಸುತ್ತಿಲ್ಲ.|നിങ്ങളെ ഇതുവരെ ആരും പിന്തുടരുന്നില്ല.
+You aren’t following anyone yet.|आप अभी किसी को फ़ॉलो नहीं कर रहे हैं।|நீங்கள் இன்னும் யாரையும் பின்தொடரவில்லை.|మీరు ఇంకా ఎవరినీ అనుసరించడం లేదు.|ನೀವು ಇನ್ನೂ ಯಾರನ್ನೂ ಅನುಸರಿಸುತ್ತಿಲ್ಲ.|നിങ്ങൾ ഇതുവരെ ആരെയും പിന്തുടരുന്നില്ല.
+New listing|नया विज्ञापन|புதிய விளம்பரம்|కొత్త ప్రకటన|ಹೊಸ ಜಾಹೀರಾತು|പുതിയ പരസ്യം
+Loading notifications…|सूचनाएँ लोड हो रही हैं…|அறிவிப்புகள் ஏற்றப்படுகின்றன…|నోటిఫికేషన్‌లు లోడ్ అవుతున్నాయి…|ಅಧಿಸೂಚನೆಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…|അറിയിപ്പുകൾ ലോഡ് ചെയ്യുന്നു…
+Some notifications could not be loaded.|कुछ सूचनाएँ लोड नहीं हो सकीं।|சில அறிவிப்புகளை ஏற்ற முடியவில்லை.|కొన్ని నోటిఫికేషన్‌లు లోడ్ కాలేదు.|ಕೆಲವು ಅಧಿಸೂಚನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.|ചില അറിയിപ്പുകൾ ലോഡ് ചെയ്യാനായില്ല.
+No unread notifications|कोई अपठित सूचना नहीं है|படிக்காத அறிவிப்புகள் இல்லை|చదవని నోటిఫికేషన్‌లు లేవు|ಓದದ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ|വായിക്കാത്ത അറിയിപ്പുകളില്ല
+{count} unread notification|{count} अपठित सूचना|படிக்காத {count} அறிவிப்பு|చదవని {count} నోటిఫికేషన్|ಓದದ {count} ಅಧಿಸೂಚನೆ|വായിക്കാത്ത {count} അറിയിപ്പ്
+{count} unread notifications|{count} अपठित सूचनाएँ|படிக்காத {count} அறிவிப்புகள்|చదవని {count} నోటిఫికేషన్‌లు|ಓದದ {count} ಅಧಿಸೂಚನೆಗಳು|വായിക്കാത്ത {count} അറിയിപ്പുകൾ
 `.trim().split('\n').map((line) => {
   const row = line.split('|');
   return [row[0], row];

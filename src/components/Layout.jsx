@@ -20,7 +20,7 @@ export default function Layout() {
   const { t } = useLanguage();
   const { pathname } = useLocation();
   const authPage = /^\/(?:login|register)\/?$/i.test(pathname);
-  const stitchMarketplace = authPage || pathname === '/' || /^\/(?:admin(?:\/[^/]+)?|ads(?:\/[^/]+(?:\/edit)?)?|chat(?:\/[^/]+)?|my-ads|favorites|profile(?:\/(?:settings(?:\/[^/]+)?|language|edit))?|cart|post-ad)\/?$/i.test(pathname);
+  const stitchMarketplace = authPage || pathname === '/' || /^\/(?:admin(?:\/[^/]+)?|ads(?:\/[^/]+(?:\/edit)?)?|chat(?:\/[^/]+)?|sellers\/[^/]+|my-ads|favorites|profile(?:\/(?:settings(?:\/[^/]+)?|language|edit|followers|following))?|cart|post-ad)\/?$/i.test(pathname);
   const help = useRef(null);
   const [footerTopic, setFooterTopic] = useState('Help');
   const content = useRef(null);

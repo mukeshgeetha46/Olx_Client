@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiErrorMessage } from '../api/http.js';
+import { socialApi } from '../api/social.js';
 import ProfileAvatar from '../components/ProfileAvatar.jsx';
+import SellerCounts from '../components/SellerCounts.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import { useToast } from '../hooks/useToast.js';
 import { languages } from '../utils/translations.js';
 import './account.css';
@@ -23,6 +26,7 @@ export default function Account() {
   const { language, t } = useLanguage();
   const showToast = useToast();
   const [signingOut, setSigningOut] = useState(false);
+  const { data: profile } = useMarketplaceQuery(socialApi.profile, user.id);
 
   async function signOut() {
     setSigningOut(true);
@@ -44,6 +48,7 @@ export default function Account() {
             <ProfileAvatar user={user} />
             <div><h2 id="account-details">{t('Account details')}</h2><strong>{user.name}</strong></div>
           </div>
+          {profile && <SellerCounts profile={profile} link />}
           <dl className="account-details">
             <div><dt>{t('Email address')}</dt><dd>{user.email}</dd></div>
             <div><dt>{t('Phone number')}</dt><dd>{user.phone || t('Not provided')}</dd></div>

@@ -14,6 +14,20 @@
 .account-identity .account-avatar { width: 72px; font-size: 24px; }
 .account-identity h2, .account-details dt { color: var(--muted); font-size: 13px; font-weight: 600; }
 .account-identity strong { display: block; margin-top: 4px; font-size: 21px; line-height: 1.3; }
+.account-social-counts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; color: var(--muted); font-size: 14px; }
+.account-social-counts strong { color: var(--ink); }
+.account-seller-card { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.account-seller-card .account-avatar { width: 88px; font-size: 26px; }
+.account-seller-card h1 { font: 700 28px/1.25 'Bricolage Grotesque', sans-serif; overflow-wrap: anywhere; }
+.account-seller-card p { color: var(--muted); font-size: 14px; }
+.account-seller-card .account-social-counts { margin-block: 4px 8px; justify-content: center; }
+.account-connections { padding-block: 4px; }
+.account-connections li + li { border-top: 1px solid var(--line); }
+.account-connections a { display: flex; align-items: center; gap: 12px; min-height: 60px; overflow-wrap: anywhere; }
+.account-connections a:hover { color: var(--primary); }
+.stitch-marketplace .stitch-seller-follow { margin-inline-start: auto; flex: none; min-height: 36px; padding-inline: 12px; border-color: var(--line); border-radius: 8px; color: var(--primary); }
+.stitch-marketplace .stitch-seller-follow[aria-pressed='true'] { background: var(--inset); }
+.account-seller-card .stitch-seller-follow { margin-inline-start: 0; }
 .account-details { display: grid; gap: 14px; margin-block: 20px; padding-block: 16px; border-block: 1px solid var(--line); }
 .account-details dd { margin-top: 3px; font-size: 14px; overflow-wrap: anywhere; }
 .account-menu { padding: 6px; }

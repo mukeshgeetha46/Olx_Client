@@ -3,6 +3,7 @@ import { mediaUrl } from '../api/http.js';
 import { marketplace } from '../api/marketplace.js';
 import AdActions, { FavoriteButton } from '../components/AdActions.jsx';
 import AdGallery from '../components/AdGallery.jsx';
+import FollowSeller from '../components/FollowSeller.jsx';
 import ListingMap from '../components/ListingMap.jsx';
 import ShareListing from '../components/ShareListing.jsx';
 import StartChat from '../components/StartChat.jsx';
@@ -76,7 +77,11 @@ export default function AdDetail() {
               <div className="stitch-seller-avatar" aria-hidden="true">
                 {ad.seller.avatarUrl ? <img className="h-full w-full object-cover" src={mediaUrl(ad.seller.avatarUrl)} alt="" /> : ad.seller.name.slice(0, 1).toUpperCase()}
               </div>
-              <div className="min-w-0 break-words"><p className="font-semibold">{ad.seller.name}</p>{ad.seller.memberSince && <p className="stitch-seller-label">Member since {ad.seller.memberSince}</p>}</div>
+              <div className="min-w-0 break-words">
+                <Link className="stitch-link font-semibold" to={ownAd ? '/profile' : `/sellers/${ad.seller.id}`}>{ad.seller.name}</Link>
+                {ad.seller.memberSince && <p className="stitch-seller-label">Member since {ad.seller.memberSince}</p>}
+              </div>
+              {showActions && !ownAd && <FollowSeller key={ad.seller.id} sellerId={ad.seller.id} />}
             </div>
             {showActions && !ownAd && <StartChat adId={ad.id} user={user} />}
           </section>

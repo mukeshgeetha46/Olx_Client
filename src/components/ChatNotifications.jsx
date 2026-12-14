@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { chatApi, chatReadEvent } from '../api/chat.js';
+import { socialApi } from '../api/social.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import './chat-notifications.css';
 
@@ -18,14 +19,16 @@ export default function ChatNotifications({ socket, userId }) {
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
-    try {
-      const unread = await chatApi.unread(controller.signal);
-      if (controller.signal.aborted) return;
-      setData(unread);
-      setFailed(false);
-    } catch {
-      if (!controller.signal.aborted) setFailed(true);
-    }
+    const [chat, listings] = await Promise.allSettled([
+      chatApi.unread(controller.signal),
+      socialApi.notifications(controller.signal),
+    ]);
+    if (controller.signal.aborted) return;
+    setData((previous) => ({
+      chat: chat.status === 'fulfilled' ? chat.value : previous?.chat,
+      listings: listings.status === 'fulfilled' ? listings.value : previous?.listings,
+    }));
+    setFailed(chat.status === 'rejected' || listings.status === 'rejected');
   }, []);
 
   useEffect(() => {
@@ -34,12 +37,14 @@ export default function ChatNotifications({ socket, userId }) {
     }
     void refresh();
     socket.on('chat:message', onMessage);
+    socket.on('listing:published', refresh);
     socket.on('connect', refresh);
     window.addEventListener('focus', refresh);
     window.addEventListener(chatReadEvent, refresh);
     return () => {
       request.current?.abort();
       socket.off('chat:message', onMessage);
+      socket.off('listing:published', refresh);
       socket.off('connect', refresh);
       window.removeEventListener('focus', refresh);
       window.removeEventListener(chatReadEvent, refresh);
@@ -66,11 +71,29 @@ export default function ChatNotifications({ socket, userId }) {
     };
   }, [open]);
 
-  const count = data?.count ?? 0;
+  async function openListing(id) {
+    setOpen(false);
+    try {
+      await socialApi.markNotificationRead(id);
+      void refresh();
+    } catch {
+      // Leave the notification unread so it can be opened again.
+    }
+  }
+
+  const listingCount = data?.listings?.count ?? 0;
+  const count = (data?.chat?.count ?? 0) + listingCount;
   const number = new Intl.NumberFormat(language).format(count);
+  const unreadKey = listingCount
+    ? (count === 1 ? '{count} unread notification' : '{count} unread notifications')
+    : (count === 1 ? '{count} unread message' : '{count} unread messages');
   const unreadLabel = count
-    ? t(count === 1 ? '{count} unread message' : '{count} unread messages', { count: number })
+    ? t(unreadKey, { count: number })
     : t('Notifications');
+  const entries = [
+    ...(data?.chat?.messages ?? []).map((item) => ({ ...item, kind: 'chat' })),
+    ...(data?.listings?.listings ?? []).map((item) => ({ ...item, kind: 'listing' })),
+  ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 20);
 
   return (
     <div ref={root} className="chat-notifications">
@@ -87,19 +110,20 @@ export default function ChatNotifications({ socket, userId }) {
       {open && (
         <section className="chat-notifications-panel" id="header-notification-panel" aria-labelledby="header-notification-heading">
           <header><h2 id="header-notification-heading">{t('Notifications')}</h2>{count > 0 && <span>{unreadLabel}</span>}</header>
-          {failed && <p role="status">{t('Unread messages could not be loaded.')}</p>}
-          {!failed && !data && <p role="status">{t('Loading messages…')}</p>}
-          {data && count === 0 && !failed && <p>{t('No unread messages')}</p>}
+          {failed && <p role="status">{t('Some notifications could not be loaded.')}</p>}
+          {!failed && !data && <p role="status">{t('Loading notifications…')}</p>}
+          {data && count === 0 && !failed && <p>{t('No unread notifications')}</p>}
           {count > 0 && (
             <ul>
-              {data.messages.map((message) => (
-                <li key={message.id}>
-                  <Link to={`/chat/${message.conversationId}`} onClick={() => setOpen(false)}>
+              {entries.map((item) => (
+                <li key={`${item.kind}-${item.id}`}>
+                  <Link to={item.kind === 'listing' ? `/ads/${item.adId}` : `/chat/${item.conversationId}`}
+                    onClick={item.kind === 'listing' ? () => void openListing(item.id) : () => setOpen(false)}>
                     <span className="chat-notifications-dot" aria-hidden="true" />
                     <span className="chat-notifications-copy">
-                      <strong>{message.senderName}</strong>
-                      <span>{message.adTitle}</span>
-                      <span>{message.preview}</span>
+                      <strong>{item.kind === 'listing' ? item.sellerName : item.senderName}</strong>
+                      <span>{item.adTitle}</span>
+                      <span>{item.kind === 'listing' ? t('New listing') : item.preview}</span>
                     </span>
                   </Link>
                 </li>
