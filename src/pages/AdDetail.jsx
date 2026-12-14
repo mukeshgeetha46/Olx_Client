@@ -4,6 +4,7 @@ import { marketplace } from '../api/marketplace.js';
 import AdActions, { FavoriteButton } from '../components/AdActions.jsx';
 import AdGallery from '../components/AdGallery.jsx';
 import ListingMap from '../components/ListingMap.jsx';
+import ShareListing from '../components/ShareListing.jsx';
 import StartChat from '../components/StartChat.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
@@ -53,9 +54,12 @@ export default function AdDetail() {
           <section className="stitch-detail-card stitch-summary">
             <div className="stitch-summary-top">
               <Link className="stitch-category-tag" to={`/ads?categoryId=${ad.category.id}`}>{ad.category.name}</Link>
-              {showActions && (user ? <FavoriteButton key={`${ad.id}-${user.id}`} id={ad.id} /> : (
-                <Link className="stitch-detail-favorite" aria-label="Sign in to favorite this ad" to="/login" state={{ from: location }}><span className="stitch-icon" aria-hidden="true">favorite</span></Link>
-              ))}
+              {ad.status === 'active' && <div className="stitch-summary-actions">
+                <ShareListing key={ad.id} id={ad.id} title={ad.title} />
+                {showActions && (user ? <FavoriteButton key={`${ad.id}-${user.id}`} id={ad.id} /> : (
+                  <Link className="stitch-detail-favorite" aria-label="Sign in to favorite this ad" to="/login" state={{ from: location }}><span className="stitch-icon" aria-hidden="true">favorite</span></Link>
+                ))}
+              </div>}
             </div>
             <h1>{ad.title}</h1>
             <p className="stitch-detail-price" aria-label={`Price ${price}`}>{price}</p>

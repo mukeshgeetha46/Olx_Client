@@ -24,6 +24,19 @@
 .stitch-map-content a { width: fit-content; }
 .stitch-map-content a .stitch-icon { margin-inline-start: 4px; font-size: 16px; }
 .stitch-summary-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.stitch-summary-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.stitch-share { position: relative; }
+.stitch-share-trigger { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); }
+.stitch-share-trigger:hover, .stitch-share-trigger[aria-expanded='true'] { border-color: var(--primary); color: var(--primary); }
+.stitch-share-trigger .stitch-icon { font-size: 20px; }
+.stitch-share-panel { position: absolute; inset-inline-end: 0; top: calc(100% + 7px); z-index: 5; width: 184px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: 0 6px 18px #191c1e25; }
+.stitch-share-panel li + li { border-top: 1px solid var(--line); }
+.stitch-share-panel li > :is(button, a) { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 14px; font-size: 14px; text-align: start; }
+.stitch-share-panel li > :is(button, a):hover { background: var(--inset); color: var(--primary); }
+.stitch-share-panel :focus-visible { outline-offset: -2px; }
+.stitch-share-brand { flex: 0 0 18px; text-align: center; font-size: 18px; font-weight: 700; }
+.stitch-share-copy { display: block; padding: 0 14px 10px; color: var(--muted); font-size: 12px; }
+.stitch-share-copy input { width: 100%; margin-top: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 4px; }
 .stitch-category-tag { border-radius: 999px; padding: 4px 8px; background: #e0e1f4; color: var(--primary); font-size: 12px; line-height: 16px; font-weight: 600; }
 .stitch-category-tag:hover { text-decoration: underline; }
 .stitch-detail-favorite { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink); }

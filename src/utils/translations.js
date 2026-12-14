@@ -229,6 +229,20 @@ Edit profile|प्रोफ़ाइल बदलें|சுயவிவர�
 No unread messages|कोई अपठित संदेश नहीं है|படிக்காத செய்திகள் இல்லை|చదవని సందేశాలు లేవు|ಓದದ ಸಂದೇಶಗಳಿಲ್ಲ|വായിക്കാത്ത സന്ദേശങ്ങളില്ല
 Unread messages could not be loaded.|अपठित संदेश लोड नहीं हो सके।|படிக்காத செய்திகளை ஏற்ற முடியவில்லை.|చదవని సందేశాలను లోడ్ చేయలేకపోయాం.|ಓದದ ಸಂದೇಶಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.|വായിക്കാത്ത സന്ദേശങ്ങൾ ലോഡ് ചെയ്യാനായില്ല.
 View all chats|सभी चैट देखें|அனைத்து அரட்டைகளையும் பார்க்க|అన్ని చాట్‌లు చూడండి|ಎಲ್ಲ ಚಾಟ್‌ಗಳನ್ನು ನೋಡಿ|എല്ലാ ചാറ്റുകളും കാണുക
+Share listing|विज्ञापन साझा करें|விளம்பரத்தைப் பகிர்க|ప్రకటనను పంచుకోండి|ಜಾಹೀರಾತನ್ನು ಹಂಚಿಕೊಳ್ಳಿ|പരസ്യം പങ്കിടുക
+Copy link|लिंक कॉपी करें|இணைப்பை நகலெடுக்க|లింక్‌ను కాపీ చేయండి|ಲಿಂಕ್ ನಕಲಿಸಿ|ലിങ്ക് പകർത്തുക
+Link copied.|लिंक कॉपी हो गया।|இணைப்பு நகலெடுக்கப்பட்டது.|లింక్ కాపీ అయింది.|ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ.|ലിങ്ക് പകർത്തി.
+Copy this link:|यह लिंक कॉपी करें:|இந்த இணைப்பை நகலெடுக்கவும்:|ఈ లింక్‌ను కాపీ చేయండి:|ಈ ಲಿಂಕ್ ನಕಲಿಸಿ:|ഈ ലിങ്ക് പകർത്തുക:
+Email|ईमेल|மின்னஞ்சல்|ఈమెయిల్|ಇಮೇಲ್|ഇമെയിൽ
+Install QuickSell Lite|QuickSell Lite इंस्टॉल करें|QuickSell Lite-ஐ நிறுவுக|QuickSell Lite ఇన్‌స్టాల్ చేయండి|QuickSell Lite ಸ್ಥಾಪಿಸಿ|QuickSell Lite ഇൻസ്റ്റാൾ ചെയ്യുക
+QuickSell Lite is installed.|QuickSell Lite इंस्टॉल हो गया है।|QuickSell Lite நிறுவப்பட்டுள்ளது.|QuickSell Lite ఇన్‌స్టాల్ అయింది.|QuickSell Lite ಸ್ಥಾಪಿಸಲಾಗಿದೆ.|QuickSell Lite ഇൻസ്റ്റാൾ ചെയ്തു.
+Add QuickSell to your home screen or desktop for quick access.|QuickSell खोलने के लिए इसे होम स्क्रीन या डेस्कटॉप पर जोड़ें।|QuickSell-ஐ விரைவாகத் திறக்க முகப்புத் திரையிலோ கணினித் திரையிலோ சேர்க்கவும்.|QuickSell త్వరగా తెరవడానికి హోమ్ స్క్రీన్ లేదా డెస్క్‌టాప్‌కు జోడించండి.|QuickSell ಬೇಗ ತೆರೆಯಲು ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಅಥವಾ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಸೇರಿಸಿ.|QuickSell വേഗത്തിൽ തുറക്കാൻ ഹോം സ്‌ക്രീനിലോ ഡെസ്‌ക്‌ടോപ്പിലോ ചേർക്കുക.
+Install app|ऐप इंस्टॉल करें|செயலியை நிறுவுக|యాప్ ఇన్‌స్టాల్ చేయండి|ಆ್ಯಪ್ ಸ್ಥಾಪಿಸಿ|ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക
+Opening installer…|इंस्टॉलर खुल रहा है…|நிறுவி திறக்கிறது…|ఇన్‌స్టాలర్ తెరుస్తోంది…|ಇನ್‌ಸ್ಟಾಲರ್ ತೆರೆಯುತ್ತಿದೆ…|ഇൻസ്റ്റാളർ തുറക്കുന്നു…
+Installation canceled.|इंस्टॉल करना रद्द किया गया।|நிறுவல் ரத்துசெய்யப்பட்டது.|ఇన్‌స్టాలేషన్ రద్దు చేయబడింది.|ಸ್ಥಾಪನೆ ರದ್ದಾಯಿತು.|ഇൻസ്റ്റാളേഷൻ റദ്ദാക്കി.
+Chrome or Edge: Open the browser menu and choose Install QuickSell Lite or Add to home screen.|Chrome या Edge: ब्राउज़र मेनू में Install QuickSell Lite या Add to home screen चुनें।|Chrome அல்லது Edge: உலாவியின் பட்டியலில் Install QuickSell Lite அல்லது Add to home screen என்பதைத் தேர்ந்தெடுக்கவும்.|Chrome లేదా Edge: బ్రౌజర్ మెనూలో Install QuickSell Lite లేదా Add to home screen ఎంచుకోండి.|Chrome ಅಥವಾ Edge: ಬ್ರೌಸರ್ ಮೆನುವಿನಲ್ಲಿ Install QuickSell Lite ಅಥವಾ Add to home screen ಆಯ್ಕೆಮಾಡಿ.|Chrome അല്ലെങ്കിൽ Edge: ബ്രൗസർ മെനുവിൽ Install QuickSell Lite അല്ലെങ്കിൽ Add to home screen തിരഞ്ഞെടുക്കുക.
+iPhone or iPad: In Safari, tap Share, then Add to Home Screen.|iPhone या iPad: Safari में Share और फिर Add to Home Screen चुनें।|iPhone அல்லது iPad: Safari-யில் Share, பின்னர் Add to Home Screen என்பதைத் தேர்ந்தெடுக்கவும்.|iPhone లేదా iPad: Safariలో Share, తరువాత Add to Home Screen ఎంచుకోండి.|iPhone ಅಥವಾ iPad: Safari ಯಲ್ಲಿ Share ಮತ್ತು ನಂತರ Add to Home Screen ಆಯ್ಕೆಮಾಡಿ.|iPhone അല്ലെങ്കിൽ iPad: Safari-യിൽ Share, തുടർന്ന് Add to Home Screen തിരഞ്ഞെടുക്കുക.
+Mac Safari: Choose File, then Add to Dock.|Mac Safari: File और फिर Add to Dock चुनें।|Mac Safari: File, பின்னர் Add to Dock என்பதைத் தேர்ந்தெடுக்கவும்.|Mac Safari: File, తరువాత Add to Dock ఎంచుకోండి.|Mac Safari: File ಮತ್ತು ನಂತರ Add to Dock ಆಯ್ಕೆಮಾಡಿ.|Mac Safari: File, തുടർന്ന് Add to Dock തിരഞ്ഞെടുക്കുക.
 `.trim().split('\n').map((line) => {
   const row = line.split('|');
   return [row[0], row];

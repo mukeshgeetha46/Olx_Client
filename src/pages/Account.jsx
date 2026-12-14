@@ -56,6 +56,7 @@ export default function Account() {
             <span className="account-menu-note" lang={language}>{languages.find(({ code }) => code === language).label}</span>
           </Link>
           <Link to="/cart"><span className="stitch-icon" aria-hidden="true">shopping_cart</span>{t('View cart')}</Link>
+          <Link to="/profile/settings/install"><span className="stitch-icon" aria-hidden="true">download</span>{t('Install QuickSell Lite')}</Link>
           <button type="button" disabled={signingOut} onClick={signOut}><span className="stitch-icon" aria-hidden="true">logout</span>{t(signingOut ? 'Signing out…' : 'Logout')}</button>
         </nav>
       </div>

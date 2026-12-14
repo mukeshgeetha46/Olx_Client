@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { NavLink, Navigate, useParams } from 'react-router-dom';
 import { apiErrorMessage } from '../api/http.js';
 import Field from '../components/Field.jsx';
+import InstallQuickSell from '../components/InstallQuickSell.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
@@ -13,6 +14,7 @@ const basePath = '/profile/settings';
 const sections = [
   ['privacy', 'Privacy'], ['notifications', 'Notifications'], ['logout-all', 'Log out from all devices'],
   ['delete', 'Delete account'], ['chat-safety', 'Chat safety tips'],
+  ['install', 'Install QuickSell Lite'],
 ];
 
 function Privacy() {
@@ -157,6 +159,7 @@ const panels = {
   'logout-all': <SessionAction key="logout-all" />,
   delete: <SessionAction key="delete" deleting />,
   'chat-safety': <ChatSafety />,
+  install: <InstallQuickSell />,
 };
 
 export default function ProfileSettings() {

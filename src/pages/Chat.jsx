@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { chatApi } from '../api/chat.js';
+import { chatApi, chatReadEvent } from '../api/chat.js';
 import { apiErrorMessage } from '../api/http.js';
 import ChatThread from '../components/ChatThread.jsx';
 import ChatAvatar from '../components/ChatAvatar.jsx';
@@ -24,13 +24,12 @@ function activityLabel(timestamp) {
 export default function Chat() {
   const { id } = useParams();
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { socket, connected, status } = useChatConnection();
   const showToast = useToast();
   const [conversations, setConversations] = useState(null);
-  const [firstConversation, setFirstConversation] = useState(null);
   const [error, setError] = useState('');
-  const selectedId = id ?? firstConversation;
+  const formatCount = new Intl.NumberFormat(language);
 
   useEffect(() => {
     let current;
@@ -42,7 +41,6 @@ export default function Chat() {
       chatApi.list(request.signal).then((data) => {
         if (request.signal.aborted) return;
         setConversations(data);
-        setFirstConversation((selected) => data.some((conversation) => conversation.id === selected) ? selected : (data[0]?.id ?? null));
         setError('');
       }).catch((failure) => {
         if (request.signal.aborted) return;
@@ -54,11 +52,15 @@ export default function Chat() {
 
     socket.on('connect', refresh);
     socket.on('chat:message', refresh);
+    window.addEventListener(chatReadEvent, refresh);
+    window.addEventListener('focus', refresh);
     refresh();
     return () => {
       current?.abort();
       socket.off('connect', refresh);
       socket.off('chat:message', refresh);
+      window.removeEventListener(chatReadEvent, refresh);
+      window.removeEventListener('focus', refresh);
     };
   }, [socket, showToast]);
 
@@ -80,10 +82,18 @@ export default function Chat() {
             <ul className="stitch-chat-list">
               {conversations.map((conversation) => (
                 <li key={conversation.id}>
-                  <Link className="stitch-chat-row" to={`/chat/${conversation.id}`} aria-current={Number(selectedId) === conversation.id ? 'true' : undefined}>
+                  <Link className="stitch-chat-row" to={`/chat/${conversation.id}`} aria-current={Number(id) === conversation.id ? 'true' : undefined}>
                     <ChatAvatar peer={conversation.peer} />
                     <div className="stitch-chat-row-copy"><p>{conversation.peer.name}</p><span>{conversation.ad.title}</span></div>
-                    <time dateTime={conversation.updatedAt}>{t(activityLabel(conversation.updatedAt))}</time>
+                    <div className="stitch-chat-row-meta">
+                      <time dateTime={conversation.updatedAt}>{t(activityLabel(conversation.updatedAt))}</time>
+                      {conversation.unreadCount > 0 && (
+                        <span className="stitch-chat-unread">
+                          <span className="sr-only">{t(conversation.unreadCount === 1 ? '{count} unread message' : '{count} unread messages', { count: formatCount.format(conversation.unreadCount) })}</span>
+                          <span aria-hidden="true">{formatCount.format(conversation.unreadCount)}</span>
+                        </span>
+                      )}
+                    </div>
                   </Link>
                 </li>
               ))}
@@ -91,7 +101,7 @@ export default function Chat() {
           )}
         </section>
 
-        {selectedId ? <ChatThread key={selectedId} id={selectedId} userId={user.id} socket={socket} connected={connected} status={status} /> : (
+        {id ? <ChatThread key={id} id={id} userId={user.id} socket={socket} connected={connected} status={status} /> : (
           <div className="stitch-chat-idle">{t('Select a conversation to view messages.')}</div>
         )}
       </div>
