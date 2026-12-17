@@ -41,12 +41,12 @@ createRoot(document.getElementById('root')).render(
           <Routes>
             <Route element={<LanguageProvider><Layout /></LanguageProvider>}>
               <Route index element={<Home />} />
-              <Route path="ads" element={<AdList />} />
-              <Route path="ads/:id" element={<AdDetail />} />
-              <Route path="sellers/:id" element={<SellerProfile />} />
               <Route path="login" element={<AuthPage key="login" />} />
               <Route path="register" element={<AuthPage key="register" registering />} />
               <Route element={<ProtectedRoute />}>
+                <Route path="ads" element={<AdList />} />
+                <Route path="ads/:id" element={<AdDetail />} />
+                <Route path="sellers/:id" element={<SellerProfile />} />
                 <Route path="profile" element={<Account />} />
                 <Route path="profile/edit" element={<Profile />} />
                 <Route path="profile/followers" element={<Connections key="followers" followers />} />

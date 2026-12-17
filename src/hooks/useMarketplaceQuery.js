@@ -7,6 +7,10 @@ export function useMarketplaceQuery(load, key = '', revision = 0) {
   const showToast = useToast();
 
   useEffect(() => {
+    if (!load) {
+      setResult(null);
+      return;
+    }
     const request = new AbortController();
     load(key, request.signal).then((data) => {
       if (!request.signal.aborted) setResult({ key, revision, data });
@@ -19,5 +23,5 @@ export function useMarketplaceQuery(load, key = '', revision = 0) {
     return () => request.abort();
   }, [key, load, revision, showToast]);
 
-  return result?.key === key && result.revision === revision ? { ...result, loading: false } : { loading: true };
+  return load && result?.key === key && result.revision === revision ? { ...result, loading: false } : { loading: true };
 }

@@ -6,6 +6,7 @@ import { marketplace } from '../api/marketplace.js';
 import CategoryOptions from '../components/CategoryOptions.jsx';
 import Field from '../components/Field.jsx';
 import LocationPicker from '../components/LocationPicker.jsx';
+import ListingPackages from '../components/ListingPackages.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
@@ -17,7 +18,7 @@ const maxImages = 5;
 const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const requiredText = (message) => (value) => Boolean(value.trim()) || message;
 
-function AdForm({ categories, ad }) {
+function AdForm({ categories, ad, onLimit }) {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const showToast = useToast();
@@ -84,6 +85,7 @@ function AdForm({ categories, ad }) {
       showToast({ kind: 'success', message: saved.status === 'pending' ? 'Ad submitted for review.' : 'Ad updated.' });
       navigate(`/ads/${saved.id}`, { replace: true });
     } catch (error) {
+      if (error.response?.status === 402) onLimit?.();
       showToast({ kind: 'error', message: apiErrorMessage(error) });
     }
   }
@@ -158,7 +160,7 @@ function AdForm({ categories, ad }) {
   );
 }
 
-function EditorPage({ ad }) {
+function EditorPage({ ad, onLimit }) {
   const { t } = useLanguage();
   const categories = useMarketplaceQuery(marketplace.categories);
   return (
@@ -169,7 +171,7 @@ function EditorPage({ ad }) {
       </header>
       {categories.loading && <p role="status" className="text-slate-600">Loading categories…</p>}
       {categories.error && <p className="text-slate-700">{categories.error}</p>}
-      {categories.data && (categories.data.length ? <AdForm key={ad?.id ?? 'new'} categories={categories.data} ad={ad} /> : (
+      {categories.data && (categories.data.length ? <AdForm key={ad?.id ?? 'new'} categories={categories.data} ad={ad} onLimit={onLimit} /> : (
         <p className="panel text-slate-600">No categories are available yet.</p>
       ))}
     </section>
@@ -177,7 +179,7 @@ function EditorPage({ ad }) {
 }
 
 export function NewAd() {
-  return <EditorPage />;
+  return <ListingPackages renderEditor={(onLimit) => <EditorPage onLimit={onLimit} />} />;
 }
 
 export function EditAd() {

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { marketplace } from '../api/marketplace.js';
 import AdGrid from '../components/AdGrid.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { useAuth } from '../hooks/useAuth.js';
 import { useMarketplaceQuery } from '../hooks/useMarketplaceQuery.js';
 import heroImage from '../assets/stitch-home-hero.jpg';
 import './home.css';
@@ -19,10 +20,11 @@ const searchLink = (q) => `/ads?${new URLSearchParams({ q })}`;
 
 export default function Home() {
   const { language, t } = useLanguage();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
   const { register, handleSubmit } = useForm();
-  const categories = useMarketplaceQuery(marketplace.categories);
-  const latest = useMarketplaceQuery(marketplace.list);
+  const categories = useMarketplaceQuery(user ? marketplace.categories : null);
+  const latest = useMarketplaceQuery(user ? marketplace.list : null);
 
   function search({ q }) {
     const query = q.trim();
@@ -72,7 +74,11 @@ export default function Home() {
           <div className="stitch-listing-heading"><h2 id="latest-heading">{t('Latest ads')}</h2>{latest.data && <span>{language === 'en' && latest.data.total === 1 ? '1 active listing' : t('{count} active listings', { count: latest.data.total })}</span>}</div>
           <Link className="stitch-link" to="/ads">{t('View all')} <span className="stitch-icon" aria-hidden="true">arrow_outward</span></Link>
         </div>
-        <AdGrid result={latest} emptyMessage={t('There are no active ads yet.')} stitch />
+        {user || loading ? (
+          <AdGrid result={latest} emptyMessage={t('There are no active ads yet.')} stitch />
+        ) : (
+          <Link className="button-primary" to="/ads">{t('Sign in to browse ads')}</Link>
+        )}
       </section>
     </div>
   );

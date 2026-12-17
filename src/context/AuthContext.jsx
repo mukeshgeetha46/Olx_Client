@@ -1,7 +1,7 @@
 import { createContext, startTransition, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { account } from '../api/account.js';
-import { apiErrorMessage } from '../api/http.js';
+import { api, apiErrorMessage } from '../api/http.js';
 import { useToast } from '../hooks/useToast.js';
 
 export const AuthContext = createContext(null);
@@ -25,6 +25,15 @@ export function AuthProvider({ children }) {
 
     return () => request.abort();
   }, [showToast]);
+
+  useEffect(() => {
+    if (!user) return;
+    const interceptor = api.interceptors.response.use(undefined, (error) => {
+      if (error.response?.status === 401) setUser((current) => current === user ? null : current);
+      return Promise.reject(error);
+    });
+    return () => api.interceptors.response.eject(interceptor);
+  }, [user]);
 
   async function authenticate(action, fields) {
     const profile = await account[action](fields);
